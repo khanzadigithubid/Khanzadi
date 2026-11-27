@@ -131,6 +131,32 @@ const About = () => {
             </div>
           </div>
 
+          {/* Certifications Section */}
+          <div className="mb-16 sm:mb-20 md:mb-24" data-aos="fade-up" data-aos-duration="500">
+            <div className="bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl p-6 sm:p-8 border border-gray-700 hover:border-purple-500/50 card-lift">
+              <div className="flex items-center mb-4 sm:mb-6">
+                <div className="p-2 sm:p-3 bg-gradient-to-br from-indigo-500/20 to-fuchsia-500/20 rounded-lg mr-3 sm:mr-4">
+                  <FaCertificate className="text-purple-300 text-xl sm:text-2xl" />
+                </div>
+                <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-white">{t('about.certifications')}</h3>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <div className="flex items-center gap-2 px-4 py-2 bg-indigo-500/10 border border-indigo-500/30 rounded-full">
+                  <FaCheckCircle className="text-indigo-400 text-sm flex-shrink-0" />
+                  <span className="text-sm font-medium text-gray-200">{t('about.cert1')}</span>
+                </div>
+                <div className="flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/30 rounded-full">
+                  <FaCheckCircle className="text-purple-400 text-sm flex-shrink-0" />
+                  <span className="text-sm font-medium text-gray-200">{t('about.cert2')}</span>
+                </div>
+                <div className="flex items-center gap-2 px-4 py-2 bg-fuchsia-500/10 border border-fuchsia-500/30 rounded-full">
+                  <FaCheckCircle className="text-fuchsia-400 text-sm flex-shrink-0" />
+                  <span className="text-sm font-medium text-gray-200">{t('about.certified')}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Experience Section */}
           <div className="mb-16 sm:mb-20 md:mb-24">
             <div className="text-center mb-10 sm:mb-14 md:mb-16">
@@ -154,7 +180,10 @@ const About = () => {
               {[
                 { key: "exp1", points: 5 },
                 { key: "exp2", points: 3 },
-                { key: "exp3", points: 3 }
+                { key: "exp3", points: 3 },
+                { key: "exp4", points: 3 },
+                { key: "exp5", points: 3 },
+                { key: "exp6", points: 3 }
               ].map((exp, index) => (
                 <div key={exp.key} className={`relative flex flex-col sm:flex-row mb-10 sm:mb-12 pl-12 sm:pl-0 ${index % 2 === 0 ? 'sm:justify-start' : 'sm:justify-end'}`}>
                   <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 top-1 w-3 h-3 rounded-full bg-indigo-400 border-2 border-black shadow-[0_0_10px_rgba(129,140,248,0.9)] z-10"></div>

@@ -45,7 +45,10 @@
     "techExpertise": "Experiencia Técnica",
     "techDesc": "Aplicaciones full-stack modernas con React, Next.js, TypeScript y Tailwind CSS, impulsadas por REST APIs, FastAPI, PostgreSQL (Prisma) y funciones de IA/LLM mediante OpenRouter y n8n.",
     "education": "Educación",
-    "educationDesc": "Ingeniería de IA Generativa Aplicada en la Nube (Iniciativa del Gobernador de Sindh GIAIC), Grado Asociado de Comercio (ADC Parte 2) y ICom en Administración de Empresas.",
+    "educationDesc": "Ingeniería de IA Generativa Aplicada en la Nube (Iniciativa del Gobernador de Sindh · Nov 2024 – Nov 2025), Grado Asociado de Comercio — ADC Parte 2 (Government Degree College For Women · 2023–2024), e ICom en Administración de Empresas (Khadija Girls College · 2022–2023).",
+    "certifications": "Certificaciones",
+    "cert1": "Claude Academy: AI Fluency for Builders",
+    "cert2": "Socia Certificada de Flowmingo",
     "goals": "Objetivos Futuros",
     "shortTerm": "Corto Plazo",
     "longTerm": "Largo Plazo",
@@ -57,30 +60,54 @@
       "title": "Experiencia",
       "subtitle": "Un historial de resultados para clientes remotos e internacionales",
       "exp1": {
-        "title": "Ingeniera de IA Independiente & Desarrolladora Full Stack",
+        "title": "Desarrolladora Shopify Independiente & Full Stack",
         "company": "Autónoma · Remoto",
-        "period": "Ene 2024 – Presente · Remoto · Clientes internacionales",
-        "p1": "Construir aplicaciones web full-stack modernas con Next.js, React, TypeScript, Python y REST APIs.",
-        "p2": "Desarrollar aplicaciones impulsadas por IA y flujos de automatización con LLM APIs, OpenRouter y n8n.",
-        "p3": "Diseñé y desarrollé 3-4 tiendas Shopify para clientes internacionales con interfaces responsivas y páginas de producto optimizadas.",
-        "p4": "Personalizar temas de Shopify, integrar apps de terceros y pasarelas de pago, y agilizar las operaciones de la tienda con automatización.",
-        "p5": "Mejoras de e-commerce: ventas adicionales y cruzadas, optimización del flujo de pago, SEO y soporte de marketing digital."
+        "period": "Ene 2024 – Oct 2026 · Remoto · Clientes internacionales",
+        "p1": "Diseñé y desarrollé 3-4 tiendas Shopify para clientes internacionales — diseño responsivo, navegación fluida y páginas de producto optimizadas.",
+        "p2": "Implementé estrategias de conversión — ventas adicionales, cruzadas y flujos de checkout optimizados para mejorar las ventas.",
+        "p3": "Integré apps de terceros, pasarelas de pago y herramientas de automatización para agilizar las operaciones.",
+        "p4": "Personalicé temas Shopify para adaptarlos a la identidad de marca y mejorar la experiencia de usuario.",
+        "p5": "Asistí a clientes con SEO y campañas de marketing digital para aumentar el tráfico y la visibilidad."
       },
       "exp2": {
-        "title": "Gerente de Marketing en Redes Sociales",
-        "company": "DEVVYS",
-        "period": "Oct 2025 – Presente · Remoto · Estados Unidos",
-        "p1": "Gestioné contenido de Instagram y Facebook, incluyendo destacados de productos, publicaciones, historias, promociones y planificación de contenido.",
-        "p2": "Manejé comentarios y mensajes de clientes y apoyé la visibilidad de la marca y el engagement.",
-        "p3": "Creé contenido visual consistente y mantuve un calendario estructurado de contenido social."
+        "title": "Practicante de Desarrollo Frontend",
+        "company": "SoftiqTech · Karachi, Pakistán",
+        "period": "Ago 2026 – Sep 2026 · Presencial",
+        "p1": "Completé una pasantía en desarrollo frontend en SoftiqTech, adquiriendo experiencia práctica en interfaces de aplicaciones web.",
+        "p2": "Contribuí al sistema Softiq CRM — trabajé en desarrollo frontend e interfaces de usuario responsivas.",
+        "p3": "Practiqué depuración, mejoras de UI y desarrollo basado en componentes."
       },
       "exp3": {
-        "title": "Gerente de Redes Sociales",
-        "company": "EYEFINITYZONE",
-        "period": "Dic 2024 – Presente · Remoto · Pakistán",
-        "p1": "Gestioné contenido de Instagram y Facebook, incluyendo destacados de productos, publicaciones, historias, promociones y planificación de contenido.",
-        "p2": "Manejé comentarios y mensajes de clientes y apoyé la visibilidad de la marca y el engagement.",
-        "p3": "Creé contenido visual consistente y mantuve un calendario estructurado de contenido social."
+        "title": "Practicante de Inteligencia Artificial",
+        "company": "Decodelabs · Remoto",
+        "period": "Oct 2026 – Nov 2026 · Remoto",
+        "p1": "Exploré tecnologías y aplicaciones de Inteligencia Artificial en contextos reales.",
+        "p2": "Aprendí a desarrollar soluciones y flujos de automatización impulsados por IA.",
+        "p3": "Trabajé en proyectos prácticos de IA y desarrollé habilidades en herramientas de IA y sistemas inteligentes."
+      },
+      "exp4": {
+        "title": "Practicante de Programación Python",
+        "company": "Oasis Infobyte · Remoto",
+        "period": "Nov 2026 · Remoto",
+        "p1": "Seleccionada para una pasantía de 1 mes en programación Python en Oasis Infobyte.",
+        "p2": "Reforcé los fundamentos de Python mediante tareas prácticas — apliqué conocimiento teórico a desafíos de programación reales.",
+        "p3": "Mejoré habilidades de resolución de problemas y pensamiento lógico."
+      },
+      "exp5": {
+        "title": "Gerente de Marketing en Redes Sociales",
+        "company": "Devvys · Estados Unidos",
+        "period": "Oct 2025 – Jul 2026 · Remoto",
+        "p1": "Completé un rol de marketing en redes sociales en Devvys, ganando experiencia práctica en creación de contenido.",
+        "p2": "Creé publicaciones atractivas, escribí captions convincentes y asistí en gestión de páginas y planificación de contenido.",
+        "p3": "Contribuí a la promoción de marca a través de contenido creativo y actividades de marketing digital."
+      },
+      "exp6": {
+        "title": "Asistente de Marketing y E-commerce",
+        "company": "EyefinityZone · Pakistán",
+        "period": "Dic 2024 – May 2026 · Remoto",
+        "p1": "Gestioné páginas de redes sociales en Facebook e Instagram — creé posts, creativos promocionales y destacados de productos con Canva.",
+        "p2": "Asistí en gestión de tienda online incluyendo presentación de productos, consultas de clientes y actualizaciones.",
+        "p3": "Ayudé a gestionar el calendario de contenido, creé creativos publicitarios y apoyé actividades de marketing."
       }
     }
   },

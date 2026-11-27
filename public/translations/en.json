@@ -45,7 +45,10 @@
     "techExpertise": "Technical Expertise",
     "techDesc": "Modern full-stack apps with React, Next.js, TypeScript, and Tailwind CSS, powered by REST APIs, FastAPI, PostgreSQL (Prisma), and AI/LLM features using OpenRouter and n8n.",
     "education": "Education",
-    "educationDesc": "Cloud Applied Generative AI Engineering (Governor Sindh Initiative GIAIC), Associate Degree of Commerce (ADC Part 2), and ICom in Business Administration.",
+    "educationDesc": "Cloud Applied Generative AI Engineering (Governor Sindh Initiative for GenAI, Web3 & Metaverse · Nov 2024 – Nov 2025), Associate Degree of Commerce — ADC Part 2 (Government Degree College For Women · 2023–2024), and ICom in Business Administration (Khadija Girls College · 2022–2023).",
+    "certifications": "Certifications",
+    "cert1": "Claude Academy: AI Fluency for Builders",
+    "cert2": "Flowmingo Certified Partner",
     "goals": "Future Goals",
     "shortTerm": "Short Term",
     "longTerm": "Long Term",
@@ -57,30 +60,54 @@
       "title": "Experience",
       "subtitle": "A track record of delivering results for remote and international clients",
       "exp1": {
-        "title": "Freelance AI Engineer & Full Stack Developer",
+        "title": "Freelance Shopify & Full Stack Developer",
         "company": "Self-employed · Remote",
-        "period": "Jan 2024 – Present · Remote · International Clients",
-        "p1": "Build modern full-stack web applications using Next.js, React, TypeScript, Python, and REST APIs.",
-        "p2": "Develop AI-powered applications and automation workflows using LLM APIs, OpenRouter, and n8n.",
-        "p3": "Designed and developed 3-4 Shopify stores for international clients with responsive interfaces and optimized product pages.",
-        "p4": "Customize Shopify themes, integrate third-party apps and payment gateways, and streamline store operations with automation.",
-        "p5": "Implement e-commerce improvements including upsells, cross-sells, checkout-flow optimization, SEO, and digital marketing support."
+        "period": "Jan 2024 – Oct 2026 · Remote · International Clients",
+        "p1": "Designed and developed 3–4 Shopify stores for international clients, focusing on responsive design, smooth navigation, and optimized product pages.",
+        "p2": "Implemented conversion-focused strategies — upsells, cross-sells, and optimized checkout flows — to improve sales performance.",
+        "p3": "Integrated third-party apps, payment gateways, and automation tools to streamline store operations.",
+        "p4": "Customized Shopify themes to match client branding and improve user experience.",
+        "p5": "Assisted clients with SEO optimization and digital marketing campaigns to drive traffic and increase visibility."
       },
       "exp2": {
-        "title": "Social Media Marketing Manager",
-        "company": "DEVVYS",
-        "period": "Oct 2025 – Present · Remote · United States",
-        "p1": "Managed Instagram and Facebook content, including product highlights, posts, stories, promotions, and content planning.",
-        "p2": "Handled comments and customer messages and supported brand visibility and customer engagement.",
-        "p3": "Created consistent visual content and maintained a structured social media content calendar."
+        "title": "Frontend Developer Intern",
+        "company": "SoftiqTech · Karachi, Pakistan",
+        "period": "Aug 2026 – Sep 2026 · On-site",
+        "p1": "Completed a Frontend Development Internship at SoftiqTech, gaining practical experience in building web application interfaces.",
+        "p2": "Contributed to the Softiq CRM System — worked on frontend development and responsive user interfaces.",
+        "p3": "Practiced debugging, UI improvements, and component-based development on a real-world software project."
       },
       "exp3": {
-        "title": "Social Media Manager",
-        "company": "EYEFINITYZONE",
-        "period": "Dec 2024 – Present · Remote · Pakistan",
-        "p1": "Managed Instagram and Facebook content, including product highlights, posts, stories, promotions, and content planning.",
-        "p2": "Handled comments and customer messages and supported brand visibility and customer engagement.",
-        "p3": "Created consistent visual content and maintained a structured social media content calendar."
+        "title": "Artificial Intelligence Intern",
+        "company": "Decodelabs · Remote",
+        "period": "Oct 2026 – Nov 2026 · Remote",
+        "p1": "Explored Artificial Intelligence technologies and applications in real-world contexts.",
+        "p2": "Learned to develop AI-powered solutions and automation workflows.",
+        "p3": "Worked on practical AI projects and developed skills in AI tools, problem-solving, and intelligent systems."
+      },
+      "exp4": {
+        "title": "Python Programming Intern",
+        "company": "Oasis Infobyte · Remote",
+        "period": "Nov 2026 · Remote",
+        "p1": "Selected for a 1-month Python Programming Internship at Oasis Infobyte.",
+        "p2": "Strengthened Python fundamentals through hands-on tasks — applied theoretical knowledge to practical programming challenges.",
+        "p3": "Improved problem-solving and logical thinking skills while building a strong Python development foundation."
+      },
+      "exp5": {
+        "title": "Social Media Marketing Manager",
+        "company": "Devvys · United States",
+        "period": "Oct 2025 – Jul 2026 · Remote",
+        "p1": "Completed a Social Media Marketing role at Devvys, gaining hands-on experience in content creation and digital marketing.",
+        "p2": "Created engaging social media posts, wrote compelling captions, and assisted with page management and content planning.",
+        "p3": "Contributed to brand promotion through creative content and digital marketing activities."
+      },
+      "exp6": {
+        "title": "Social Media Marketing & E-commerce Assistant",
+        "company": "EyefinityZone · Pakistan",
+        "period": "Dec 2024 – May 2026 · Remote",
+        "p1": "Managed social media pages on Facebook and Instagram — created posts, promotional creatives, product highlights, and stories using Canva.",
+        "p2": "Assisted with online store management including product presentation, customer inquiries, and store-related updates.",
+        "p3": "Helped manage the content calendar, created advertising creatives, and supported marketing activities to increase brand visibility."
       }
     }
   },
