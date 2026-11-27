@@ -1,6 +1,6 @@
 "use client";
 import { useState } from 'react';
-import { FaHtml5, FaSearch, FaShareAlt, FaCode, FaChevronDown, FaRobot, FaPlug, FaPalette } from 'react-icons/fa';
+import { FaHtml5, FaSearch, FaShareAlt, FaChevronDown, FaRobot, FaPlug, FaPalette } from 'react-icons/fa';
 import { SiTailwindcss, SiTypescript, SiNextdotjs, SiFigma, SiRedux, SiFramer, SiExpress, SiFastapi, SiPostgresql, SiMongodb, SiZapier, SiPrisma, SiMeta, SiJavascript, SiCss, SiPython, SiVuedotjs, SiLangchain, SiN8N, SiOpenrouter, SiGit, SiGithub, SiReact, SiNodedotjs, SiShopify } from 'react-icons/si';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { useLanguage } from '../../context/LanguageContext';
@@ -25,33 +25,28 @@ function SkillCard({
 }: SkillCardProps) {
   const getLevelStyle = (level: string) => {
     switch (level?.toLowerCase()) {
-      case 'expert':       return 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
-      case 'advanced':     return 'bg-blue-500/15 text-blue-300 border border-blue-500/40';
-      case 'intermediate': return 'bg-amber-500/15 text-amber-300 border border-amber-500/40';
-      default:             return 'bg-gray-600/40 text-gray-300 border border-gray-500/40';
+      case 'expert':       return 'text-emerald-400 bg-emerald-500/8 border-emerald-500/20';
+      case 'advanced':     return 'text-blue-400 bg-blue-500/8 border-blue-500/20';
+      case 'intermediate': return 'text-amber-400 bg-amber-500/8 border-amber-500/20';
+      default:             return 'text-white/30 bg-white/5 border-white/10';
     }
   };
 
   return (
     <div
-      className="group relative bg-gray-800/80 rounded-xl shadow-md card-lift overflow-hidden border border-gray-700/80 hover:border-purple-500/60 backdrop-blur-sm"
+      className="group flex flex-col items-center p-4 rounded-lg border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/10 transition-all duration-200 cursor-default"
       data-aos={dataAos}
       data-aos-delay={dataAosDelay}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      <div className="relative p-4 sm:p-5">
-        <div className="flex flex-col items-center">
-          <div aria-hidden="true" className={`p-3 sm:p-3.5 rounded-xl ${colorClass} mb-3 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-lg`}>
-            {svgIcon}
-          </div>
-          <h3 className="text-sm sm:text-base font-semibold text-white mb-2 text-center leading-tight">{title}</h3>
-          {level && (
-            <span className={`px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold ${getLevelStyle(level)}`}>
-              {level}
-            </span>
-          )}
-        </div>
+      <div aria-hidden="true" className={`w-8 h-8 rounded-lg ${colorClass} flex items-center justify-center mb-2.5 transition-transform duration-200 group-hover:scale-110 opacity-90`}>
+        <div className="w-4 h-4 text-white">{svgIcon}</div>
       </div>
+      <h3 className="text-xs font-medium text-white/60 group-hover:text-white/80 text-center leading-tight mb-1.5 transition-colors duration-200">{title}</h3>
+      {level && (
+        <span className={`px-1.5 py-0.5 rounded text-[9px] font-semibold border ${getLevelStyle(level)}`}>
+          {level}
+        </span>
+      )}
     </div>
   );
 }
@@ -357,69 +352,47 @@ export default function Skills() {
   return (
     <>
       <Breadcrumbs />
-      <section className="bg-gradient-to-b from-black to-gray-900 py-16 sm:py-20 md:py-24">
-      <div className="container px-6 sm:px-8 lg:px-12 mx-auto max-w-7xl">
-        {/* Header Section */}
-        <div className="text-center mb-16 sm:mb-20">
-          <div className="inline-block mb-4">
-            <div className="flex items-center justify-center space-x-2 text-gray-400">
-              <FaCode className="text-gray-500 text-sm" />
-              <span className="text-sm font-medium tracking-wide">{t('skills.technical')}</span>
-            </div>
-            <div className="w-24 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 mx-auto mt-2"></div>
-          </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white mb-4">
-            {t('skills.title')}
-          </h1>
-          <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            {t('skills.subtitle')}
-          </p>
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+
+        {/* Header */}
+        <div className="mb-12" data-aos="fade-up" data-aos-duration="500">
+          <p className="text-xs font-mono text-violet-400 mb-3 tracking-widest uppercase">{t('skills.technical')}</p>
+          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-white mb-3">{t('skills.title')}</h1>
+          <p className="text-white/45 max-w-xl leading-relaxed text-sm sm:text-base">{t('skills.subtitle')}</p>
         </div>
 
-        {/* Toggle All Button */}
-        <div className="text-center mb-10 sm:mb-12 md:mb-16">
+        {/* Toggle All */}
+        <div className="mb-8">
           <button
             onClick={toggleAllCategories}
-            className="inline-flex items-center gap-2 px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 text-white keep-white font-semibold shadow-lg shadow-purple-500/25 hover:shadow-purple-500/45 transition-all duration-300 hover:-translate-y-0.5 text-sm sm:text-base"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.05] hover:border-white/15 text-white/50 hover:text-white/80 text-xs font-medium transition-all duration-200"
           >
             {allExpanded ? t('skills.collapseAll') : t('skills.expandAll')}
-            <FaChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${allExpanded ? 'rotate-180' : ''}`} />
+            <FaChevronDown className={`w-3 h-3 transition-transform duration-200 ${allExpanded ? 'rotate-180' : ''}`} />
           </button>
         </div>
 
-        {/* Categorized Skills */}
-        <div className="space-y-6 sm:space-y-8">
+        {/* Categories */}
+        <div className="space-y-2">
           {Object.entries(skillsData).map(([category, skills]) => (
-            <div key={category} className="bg-gray-800/60 rounded-xl sm:rounded-2xl shadow-lg overflow-hidden border border-gray-700/80 hover:border-purple-500/40 transition-all duration-300 backdrop-blur-sm">
-              {/* Category Header */}
+            <div key={category} className="rounded-xl border border-white/[0.07] overflow-hidden hover:border-white/10 transition-all duration-200">
               <button
                 onClick={() => toggleCategory(category)}
                 aria-expanded={expandedCategories[category]}
-                className="w-full px-5 py-4 sm:px-7 sm:py-5 flex items-center justify-between hover:bg-white/5 transition-colors duration-300 group"
+                className="w-full px-5 py-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors duration-200 group"
               >
-                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                  <div className="w-1 h-6 rounded-full bg-gradient-to-b from-indigo-400 to-purple-500 flex-shrink-0" />
-                  <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-white truncate group-hover:text-purple-200 transition-colors duration-300">
+                <div className="flex items-center gap-3 min-w-0">
+                  <h2 className="text-sm font-semibold text-white/70 group-hover:text-white/90 transition-colors duration-200">
                     {getCategoryTranslation(category)}
                   </h2>
-                  <span className="px-2.5 py-0.5 bg-purple-500/15 text-purple-300 border border-purple-500/30 rounded-full text-xs font-semibold flex-shrink-0">
-                    {skills.length} {t('skills.skillsCount')}
+                  <span className="px-2 py-0.5 bg-white/[0.05] text-white/30 rounded text-xs">
+                    {skills.length}
                   </span>
                 </div>
-                <FaChevronDown
-                  className={`text-gray-400 group-hover:text-purple-400 text-sm flex-shrink-0 transition-all duration-300 ${expandedCategories[category] ? 'rotate-180 text-purple-400' : ''}`}
-                />
+                <FaChevronDown className={`w-3 h-3 text-white/25 group-hover:text-white/50 transition-all duration-200 flex-shrink-0 ${expandedCategories[category] ? 'rotate-180' : ''}`} />
               </button>
-
-              {/* Skills Grid */}
-              <div
-                className={`transition-all duration-500 ease-in-out ${
-                  expandedCategories[category]
-                    ? 'max-h-[2000px] opacity-100'
-                    : 'max-h-0 opacity-0 overflow-hidden'
-                }`}
-              >
-                <div className="p-4 sm:p-5 md:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 border-t border-gray-700/50">
+              <div className={`transition-all duration-400 ease-in-out ${expandedCategories[category] ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
+                <div className="px-4 pb-4 pt-1 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 border-t border-white/[0.05]">
                   {skills.map((skill, index) => (
                     <SkillCard
                       key={skill.title}
@@ -429,7 +402,7 @@ export default function Skills() {
                       svgIcon={skill.svgIcon}
                       level={skill.level}
                       dataAos="fade-up"
-                      dataAosDelay={`${(index % 4) * 50}`}
+                      dataAosDelay={`${(index % 5) * 40}`}
                     />
                   ))}
                 </div>
@@ -438,9 +411,6 @@ export default function Skills() {
           ))}
         </div>
       </div>
-    </section>
     </>
   );
 }
-
-
