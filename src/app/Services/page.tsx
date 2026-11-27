@@ -8,279 +8,158 @@ import { useLanguage } from '../../context/LanguageContext';
 export default function Services() {
   const { t } = useLanguage();
 
+  const services = [
+    {
+      icon: FaCode, title: t('services.webDev'), desc: t('services.webDevDesc'),
+      features: [t('services.webDevFeature1'), t('services.webDevFeature2'), t('services.webDevFeature3')],
+      border: 'hover:border-indigo-500', checkColor: 'text-indigo-400',
+      iconGrad: 'from-indigo-400 to-indigo-600', delay: '0',
+    },
+    {
+      icon: FaPaintBrush, title: t('services.webDesign'), desc: t('services.webDesignDesc'),
+      features: [t('services.webDesignFeature1'), t('services.webDesignFeature2'), t('services.webDesignFeature3')],
+      border: 'hover:border-pink-500', checkColor: 'text-pink-400',
+      iconGrad: 'from-pink-400 to-pink-600', delay: '50',
+    },
+    {
+      icon: FaMobileAlt, title: t('services.responsive'), desc: t('services.responsiveDesc'),
+      features: [t('services.responsiveFeature1'), t('services.responsiveFeature2'), t('services.responsiveFeature3')],
+      border: 'hover:border-teal-500', checkColor: 'text-teal-400',
+      iconGrad: 'from-teal-400 to-teal-600', delay: '100',
+    },
+    {
+      icon: FaShoppingCart, title: t('services.shopify'), desc: t('services.shopifyDesc'),
+      features: [t('services.shopifyFeature1'), t('services.shopifyFeature2'), t('services.shopifyFeature3')],
+      border: 'hover:border-green-500', checkColor: 'text-green-400',
+      iconGrad: 'from-green-400 to-green-600', delay: '150',
+    },
+    {
+      icon: FaRobot, title: t('services.aiAutomation'), desc: t('services.aiAutomationDesc'),
+      features: [t('services.aiAutomationFeature1'), t('services.aiAutomationFeature2'), t('services.aiAutomationFeature3')],
+      border: 'hover:border-emerald-500', checkColor: 'text-emerald-400',
+      iconGrad: 'from-emerald-400 to-emerald-600', delay: '200',
+    },
+    {
+      icon: FaBullhorn, title: t('services.marketing'), desc: t('services.marketingDesc'),
+      features: [t('services.marketingFeature1'), t('services.marketingFeature2'), t('services.marketingFeature3')],
+      border: 'hover:border-purple-500', checkColor: 'text-purple-400',
+      iconGrad: 'from-purple-400 to-purple-600', delay: '250',
+    },
+    {
+      icon: FaPalette, title: t('services.canva'), desc: t('services.canvaDesc'),
+      features: [t('services.canvaFeature1'), t('services.canvaFeature2'), t('services.canvaFeature3')],
+      border: 'hover:border-blue-500', checkColor: 'text-blue-400',
+      iconGrad: 'from-blue-400 to-blue-600', delay: '300',
+    },
+  ];
+
   return (
     <>
       <Breadcrumbs />
       <section className="text-gray-300 body-font py-16 sm:py-20 md:py-24 bg-gradient-to-b from-black to-gray-900">
-      <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
-        {/* Header Section */}
-        <div className="text-center mb-16 sm:mb-20">
-          <div className="inline-block mb-4">
-            <div className="flex items-center justify-center space-x-2 text-gray-400">
-              <FaRocket className="text-gray-500 text-sm" />
-              <span className="text-sm font-medium tracking-wide">{t('services.professional')}</span>
-            </div>
-            <div className="w-24 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 mx-auto mt-2"></div>
-          </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white mb-4">
-            {t('services.title')}
-          </h1>
-          <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            {t('services.subtitle')}
-          </p>
-        </div>
+        <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
 
-        {/* Professional Highlights */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-12 sm:mb-16 md:mb-20">
-          <div className="flex items-center space-x-2 sm:space-x-3 sm:space-x-4 p-4 sm:p-5 bg-gray-800 rounded-lg sm:rounded-xl shadow-lg card-lift border border-gray-700 hover:border-blue-500">
-            <div className="p-2 sm:p-3 bg-gradient-to-br from-blue-900 to-blue-800 rounded-lg flex-shrink-0">
-              <FaStar className="text-blue-400 text-lg sm:text-xl" />
+          {/* Header */}
+          <div className="text-center mb-16 sm:mb-20">
+            <div className="inline-block mb-4">
+              <div className="flex items-center justify-center space-x-2 text-gray-400">
+                <FaRocket className="text-gray-500 text-sm" aria-hidden="true" />
+                <span className="text-sm font-medium tracking-wide">{t('services.professional')}</span>
+              </div>
+              <div className="w-24 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 mx-auto mt-2" />
             </div>
-            <div className="min-w-0">
-              <h2 className="text-sm sm:text-base font-semibold text-white truncate">{t('services.quality')}</h2>
-              <p className="text-xs sm:text-sm text-gray-400 truncate">{t('services.qualitySub')}</p>
-            </div>
-          </div>
-          <div className="flex items-center space-x-2 sm:space-x-3 sm:space-x-4 p-4 sm:p-5 bg-gray-800 rounded-lg sm:rounded-xl shadow-lg card-lift border border-gray-700 hover:border-purple-500">
-            <div className="p-2 sm:p-3 bg-gradient-to-br from-purple-900 to-purple-800 rounded-lg flex-shrink-0">
-              <FaAward className="text-purple-400 text-lg sm:text-xl" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="text-sm sm:text-base font-semibold text-white truncate">{t('services.certified')}</h2>
-              <p className="text-xs sm:text-sm text-gray-400 truncate">{t('services.certifiedSub')}</p>
-            </div>
-          </div>
-          <div className="flex items-center space-x-2 sm:space-x-3 sm:space-x-4 p-4 sm:p-5 bg-gray-800 rounded-lg sm:rounded-xl shadow-lg card-lift border border-gray-700 hover:border-green-500">
-            <div className="p-2 sm:p-3 bg-gradient-to-br from-green-900 to-green-800 rounded-lg flex-shrink-0">
-              <FaRegLightbulb className="text-green-400 text-lg sm:text-xl" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="text-sm sm:text-base font-semibold text-white truncate">{t('services.innovative')}</h2>
-              <p className="text-xs sm:text-sm text-gray-400 truncate">{t('services.innovativeSub')}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-          {/* Web Development Card */}
-          <div className="group bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl p-6 sm:p-8 card-lift border border-gray-700 hover:border-blue-500" data-aos="fade-up" data-aos-duration="500">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-blue-600 text-white keep-white mb-4 sm:mb-6 shadow-lg transform transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
-              <FaCode size={28} className="sm:w-8 sm:h-8 transform group-hover:scale-110 transition-transform duration-300" />
-            </div>
-            <div className="space-y-3 sm:space-y-5">
-              <h2 className="text-white text-lg sm:text-xl md:text-2xl font-semibold text-center">
-                {t('services.webDev')}
-              </h2>
-              <p className="leading-relaxed text-gray-300 text-sm sm:text-base text-center">
-                {t('services.webDevDesc')}
-              </p>
-              <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-300">
-                <li className="flex items-start space-x-2 sm:space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-blue-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.webDevFeature1')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-blue-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.webDevFeature2')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-blue-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.webDevFeature3')}</span>
-                </li>
-              </ul>
-            </div>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white mb-4">
+              {t('services.title')}
+            </h1>
+            <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              {t('services.subtitle')}
+            </p>
           </div>
 
-          {/* Web Design Card */}
-          <div className="group bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl p-6 sm:p-8 card-lift border border-gray-700 hover:border-pink-500" data-aos="fade-up" data-aos-duration="500" data-aos-delay="50">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center rounded-full bg-gradient-to-br from-pink-400 to-pink-600 text-white keep-white mb-4 sm:mb-6 shadow-lg transform transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
-              <FaPaintBrush size={32} className="transform group-hover:scale-110 transition-transform duration-300" />
-            </div>
-            <div className="space-y-3 sm:space-y-5">
-              <h2 className="text-white text-lg sm:text-xl md:text-2xl font-semibold text-center">
-                {t('services.webDesign')}
-              </h2>
-              <p className="leading-relaxed text-gray-300 text-sm sm:text-base text-center">
-                {t('services.webDesignDesc')}
-              </p>
-              <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-300">
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-pink-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.webDesignFeature1')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-pink-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.webDesignFeature2')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-pink-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.webDesignFeature3')}</span>
-                </li>
-              </ul>
-            </div>
+          {/* Highlights */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-14 sm:mb-16 md:mb-20">
+            {[
+              { icon: FaStar, label: t('services.quality'), sub: t('services.qualitySub'), grad: 'from-blue-900 to-blue-800', iconColor: 'text-blue-400', border: 'hover:border-blue-500' },
+              { icon: FaAward, label: t('services.certified'), sub: t('services.certifiedSub'), grad: 'from-purple-900 to-purple-800', iconColor: 'text-purple-400', border: 'hover:border-purple-500' },
+              { icon: FaRegLightbulb, label: t('services.innovative'), sub: t('services.innovativeSub'), grad: 'from-green-900 to-green-800', iconColor: 'text-green-400', border: 'hover:border-green-500' },
+            ].map((h, i) => (
+              <div key={i} className={`flex items-center gap-4 p-5 bg-gray-800 rounded-xl shadow-lg card-lift border border-gray-700 ${h.border} transition-all duration-300`}>
+                <div className={`p-3 bg-gradient-to-br ${h.grad} rounded-lg flex-shrink-0`}>
+                  <h.icon className={`${h.iconColor} text-xl`} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="text-sm sm:text-base font-semibold text-white truncate">{h.label}</h2>
+                  <p className="text-xs sm:text-sm text-gray-400 truncate">{h.sub}</p>
+                </div>
+              </div>
+            ))}
           </div>
 
-          {/* Responsive Web Design Card */}
-          <div className="group bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl p-6 sm:p-8 card-lift border border-gray-700 hover:border-teal-500" data-aos="fade-up" data-aos-duration="500" data-aos-delay="100">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center rounded-full bg-gradient-to-br from-teal-400 to-teal-600 text-white keep-white mb-4 sm:mb-6 shadow-lg transform transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
-              <FaMobileAlt size={32} className="transform group-hover:scale-110 transition-transform duration-300" />
-            </div>
-            <div className="space-y-3 sm:space-y-5">
-              <h2 className="text-white text-lg sm:text-xl md:text-2xl font-semibold text-center">
-                {t('services.responsive')}
-              </h2>
-              <p className="leading-relaxed text-gray-300 text-sm sm:text-base text-center">
-                {t('services.responsiveDesc')}
-              </p>
-              <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-300">
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-teal-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.responsiveFeature1')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-teal-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.responsiveFeature2')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-teal-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.responsiveFeature3')}</span>
-                </li>
-              </ul>
-            </div>
+          {/* Services Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
+            {services.map((svc, i) => (
+              <div
+                key={i}
+                className={`group flex flex-col bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl p-6 sm:p-8 card-lift border border-gray-700 ${svc.border} transition-all duration-300 h-full`}
+                data-aos="fade-up"
+                data-aos-duration="500"
+                data-aos-delay={svc.delay}
+              >
+                {/* Icon */}
+                <div className={`w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center rounded-2xl bg-gradient-to-br ${svc.iconGrad} text-white keep-white mb-5 sm:mb-6 shadow-lg transform transition-all duration-300 group-hover:rotate-6 group-hover:scale-110`}>
+                  <svc.icon size={28} />
+                </div>
+
+                {/* Content */}
+                <div className="flex flex-col flex-1 text-center">
+                  <h2 className="text-white text-lg sm:text-xl font-semibold mb-3">
+                    {svc.title}
+                  </h2>
+                  <p className="text-gray-400 text-sm sm:text-base leading-relaxed mb-5">
+                    {svc.desc}
+                  </p>
+
+                  {/* Features at bottom */}
+                  <ul className="mt-auto space-y-2.5 text-xs sm:text-sm text-gray-300 text-left">
+                    {svc.features.map((f, j) => (
+                      <li key={j} className="flex items-start gap-2.5">
+                        <FaCheckCircle className={`${svc.checkColor} flex-shrink-0 mt-0.5`} aria-hidden="true" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
           </div>
 
-          {/* Shopify Development Card */}
-          <div className="group bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl p-6 sm:p-8 card-lift border border-gray-700 hover:border-green-500" data-aos="fade-up" data-aos-duration="500" data-aos-delay="150">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center rounded-full bg-gradient-to-br from-green-400 to-green-600 text-white keep-white mb-4 sm:mb-6 shadow-lg transform transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
-              <FaShoppingCart size={32} className="transform group-hover:scale-110 transition-transform duration-300" />
-            </div>
-            <div className="space-y-3 sm:space-y-5">
-              <h2 className="text-white text-lg sm:text-xl md:text-2xl font-semibold text-center">
-                {t('services.shopify')}
-              </h2>
-              <p className="leading-relaxed text-gray-300 text-sm sm:text-base text-center">
-                {t('services.shopifyDesc')}
-              </p>
-              <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-300">
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-green-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.shopifyFeature1')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-green-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.shopifyFeature2')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-green-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.shopifyFeature3')}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* AI Automation Card */}
-          <div className="group bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl p-6 sm:p-8 card-lift border border-gray-700 hover:border-emerald-500" data-aos="fade-up" data-aos-duration="500" data-aos-delay="200">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white keep-white mb-4 sm:mb-6 shadow-lg transform transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
-              <FaRobot size={32} className="transform group-hover:scale-110 transition-transform duration-300" />
-            </div>
-            <div className="space-y-3 sm:space-y-5">
-              <h2 className="text-white text-lg sm:text-xl md:text-2xl font-semibold text-center">
-                {t('services.aiAutomation')}
-              </h2>
-              <p className="leading-relaxed text-gray-300 text-sm sm:text-base text-center">
-                {t('services.aiAutomationDesc')}
-              </p>
-              <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-300">
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-emerald-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.aiAutomationFeature1')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-emerald-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.aiAutomationFeature2')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-emerald-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.aiAutomationFeature3')}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Digital Marketing Card */}
-          <div className="group bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl p-6 sm:p-8 card-lift border border-gray-700 hover:border-purple-500" data-aos="fade-up" data-aos-duration="500" data-aos-delay="250">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center rounded-full bg-gradient-to-br from-purple-400 to-purple-600 text-white keep-white mb-4 sm:mb-6 shadow-lg transform transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
-              <FaBullhorn size={32} className="transform group-hover:scale-110 transition-transform duration-300" />
-            </div>
-            <div className="space-y-3 sm:space-y-5">
-              <h2 className="text-white text-lg sm:text-xl md:text-2xl font-semibold text-center">
-                {t('services.marketing')}
-              </h2>
-              <p className="leading-relaxed text-gray-300 text-sm sm:text-base text-center">
-                {t('services.marketingDesc')}
-              </p>
-              <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-300">
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-purple-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.marketingFeature1')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-purple-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.marketingFeature2')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-purple-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.marketingFeature3')}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Canva Design Card */}
-          <div className="group bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl p-6 sm:p-8 card-lift border border-gray-700 hover:border-blue-500" data-aos="fade-up" data-aos-duration="500" data-aos-delay="300">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-blue-600 text-white keep-white mb-4 sm:mb-6 shadow-lg transform transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
-              <FaPalette size={32} className="transform group-hover:scale-110 transition-transform duration-300" />
-            </div>
-            <div className="space-y-3 sm:space-y-5">
-              <h2 className="text-white text-lg sm:text-xl md:text-2xl font-semibold text-center">
-                {t('services.canva')}
-              </h2>
-              <p className="leading-relaxed text-gray-300 text-sm sm:text-base text-center">
-                {t('services.canvaDesc')}
-              </p>
-              <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-300">
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-blue-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.canvaFeature1')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-blue-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.canvaFeature2')}</span>
-                </li>
-                <li className="flex items-start space-x-2 sm:space-x-3">
-                  <FaCheckCircle className="text-blue-500 flex-shrink-0 mt-0.5 text-xs sm:text-sm" />
-                  <span>{t('services.canvaFeature3')}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* CTA Section */}
-        <div className="text-center mt-12 sm:mt-16">
-          <Link
-            href="/Contact"
-            className="group inline-flex items-center px-5 py-2.5 sm:px-6 sm:py-3 md:px-8 md:py-3 bg-gradient-to-r from-white to-gray-200 text-black text-xs sm:text-sm md:text-base rounded-lg hover:from-gray-200 hover:to-gray-300 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+          {/* CTA Banner */}
+          <div
+            className="mt-16 sm:mt-20 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-fuchsia-500/10 border border-purple-500/25 p-8 sm:p-12 text-center"
+            data-aos="fade-up"
+            data-aos-duration="500"
           >
-            {t('services.getStarted')}
-            <FaArrowRight className="ml-1.5 sm:ml-2 w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-300" />
-          </Link>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-semibold tracking-wide mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-purple-400 inline-block" />
+              Let&apos;s Work Together
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-white mb-3">
+              Ready to Build Something Great?
+            </h2>
+            <p className="text-gray-400 text-sm sm:text-base mb-8 max-w-xl mx-auto leading-relaxed">
+              Let&apos;s discuss your project and create a solution that drives real results for your business.
+            </p>
+            <Link
+              href="/Contact"
+              className="group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 text-white keep-white font-semibold shadow-lg shadow-purple-500/25 hover:shadow-purple-500/45 transition-all duration-300 hover:-translate-y-0.5 text-sm sm:text-base"
+            >
+              {t('services.getStarted')}
+              <FaArrowRight className="group-hover:translate-x-1.5 transition-transform duration-300" />
+            </Link>
+          </div>
+
         </div>
-      </div>
-    </section>
+      </section>
     </>
   );
 }
-
-
