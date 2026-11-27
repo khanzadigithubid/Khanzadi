@@ -43,7 +43,7 @@ export default function TestimonialCard({
   };
 
   return (
-    <div className="group relative bg-gray-800 border border-gray-700 rounded-2xl p-6 sm:p-8 shadow-lg card-lift hover:border-purple-500/50">
+    <div className="group relative bg-gray-800/60 backdrop-blur-sm border border-gray-700/80 rounded-2xl p-6 sm:p-8 shadow-lg card-lift hover:border-purple-500/50 transition-all duration-300">
       {/* Quote Icon */}
       <div className="absolute top-6 right-6 sm:top-8 sm:right-8 text-white/10 group-hover:text-white/20 transition-colors duration-300">
         <FaQuoteLeft className="w-8 h-8 sm:w-10 sm:h-10" />

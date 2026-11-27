@@ -168,7 +168,7 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 md:gap-12">
           {/* Contact Form */}
-          <div className="bg-gray-800 rounded-xl sm:rounded-2xl shadow-2xl p-6 sm:p-8 border border-gray-700" data-aos="fade-right">
+          <div className="bg-gray-800/60 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-2xl p-6 sm:p-8 border border-gray-700/80 hover:border-purple-500/30 transition-all duration-300" data-aos="fade-right">
             <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-4 sm:mb-6">{t('contact.sendMessage')}</h2>
 
             {/* Inline Success Message */}
@@ -206,7 +206,7 @@ export default function Contact() {
                   name="name"
                   required
                   autoComplete="name"
-                  className="w-full px-3 py-2 sm:px-4 sm:py-2.5 text-sm sm:text-base rounded-lg border-2 border-gray-600 bg-gray-700 text-white focus:border-purple-500 focus:ring-2 focus:ring-purple-500/25 transition-colors duration-200"
+                  className="w-full px-3 py-2 sm:px-4 sm:py-2.5 text-sm sm:text-base rounded-xl border-2 border-gray-600/80 bg-gray-700/60 text-white placeholder-gray-500 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-200 outline-none"
                   placeholder={t('contact.namePlaceholder')}
                 />
               </div>
@@ -219,7 +219,7 @@ export default function Contact() {
                   required
                   autoComplete="email"
                   spellCheck={false}
-                  className="w-full px-3 py-2 sm:px-4 sm:py-2.5 text-sm sm:text-base rounded-lg border-2 border-gray-600 bg-gray-700 text-white focus:border-purple-500 focus:ring-2 focus:ring-purple-500/25 transition-colors duration-200"
+                  className="w-full px-3 py-2 sm:px-4 sm:py-2.5 text-sm sm:text-base rounded-xl border-2 border-gray-600/80 bg-gray-700/60 text-white placeholder-gray-500 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-200 outline-none"
                   placeholder={t('contact.emailPlaceholder')}
                 />
               </div>
@@ -261,17 +261,17 @@ export default function Contact() {
                   required
                   rows={4}
                   autoComplete="off"
-                  className="w-full px-3 py-2 sm:px-4 sm:py-2.5 text-sm sm:text-base rounded-lg border-2 border-gray-600 bg-gray-700 text-white focus:border-purple-500 focus:ring-2 focus:ring-purple-500/25 transition-colors duration-200"
+                  className="w-full px-3 py-2 sm:px-4 sm:py-2.5 text-sm sm:text-base rounded-xl border-2 border-gray-600/80 bg-gray-700/60 text-white placeholder-gray-500 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-200 outline-none"
                   placeholder={t('contact.messagePlaceholder')}
                 />
               </div>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-600 text-white keep-white py-2.5 sm:py-3 md:py-3.5 rounded-lg text-sm sm:text-base font-medium transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center ${
+                className={`w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 text-white keep-white py-3 sm:py-3.5 rounded-xl text-sm sm:text-base font-semibold transition-all duration-300 shadow-lg shadow-purple-500/25 flex items-center justify-center ${
                   isSubmitting
                     ? 'opacity-70 cursor-not-allowed'
-                    : 'hover:from-indigo-400 hover:to-fuchsia-500'
+                    : 'hover:shadow-purple-500/45 hover:-translate-y-0.5'
                 }`}
               >
                 {isSubmitting ? (
@@ -302,11 +302,11 @@ export default function Contact() {
             </div>
 
             {/* Contact Details */}
-            <div className="bg-gray-800 rounded-lg sm:rounded-xl md:rounded-2xl shadow-lg p-5 sm:p-6 md:p-8">
+            <div className="bg-gray-800/60 backdrop-blur-sm rounded-lg sm:rounded-xl md:rounded-2xl shadow-lg p-5 sm:p-6 md:p-8 border border-gray-700/80 hover:border-purple-500/30 transition-all duration-300">
               <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl font-semibold text-white mb-4 sm:mb-5 md:mb-6">{t('contact.contactInfo')}</h2>
               <div className="space-y-4 sm:space-y-5 md:space-y-6">
                 <div className="flex items-center space-x-3 sm:space-x-4">
-                  <div className="p-2 sm:p-2.5 md:p-3 bg-gray-700 rounded-lg flex-shrink-0">
+                  <div className="p-2.5 sm:p-3 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-xl flex-shrink-0 border border-indigo-500/20">
                     <FaEnvelope className="text-purple-400 w-4 h-4 sm:w-5 sm:h-5 md:text-lg" />
                   </div>
                   <div className="min-w-0">
@@ -320,7 +320,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <div className="flex items-center space-x-3 sm:space-x-4">
-                  <div className="p-2 sm:p-2.5 md:p-3 bg-gray-700 rounded-lg flex-shrink-0">
+                  <div className="p-2.5 sm:p-3 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-xl flex-shrink-0 border border-indigo-500/20">
                     <FaMapMarkerAlt className="text-purple-400 w-4 h-4 sm:w-5 sm:h-5 md:text-lg" />
                   </div>
                   <div className="min-w-0">
@@ -331,20 +331,20 @@ export default function Contact() {
               </div>
 
               {/* Social Links */}
-              <div className="mt-5 sm:mt-6 md:mt-8 pt-5 sm:pt-6 md:pt-8 border-t border-gray-700">
+              <div className="mt-5 sm:mt-6 md:mt-8 pt-5 sm:pt-6 md:pt-8 border-t border-gray-700/50">
                 <h3 className="text-sm sm:text-base md:text-lg font-semibold text-white mb-3 sm:mb-4">{t('contact.connect')}</h3>
-                <div className="flex space-x-2 sm:space-x-3 md:space-x-4">
+                <div className="flex space-x-2 sm:space-x-3">
                   <a
                     href="https://www.linkedin.com/in/khanzadi-wazir-ali-7a97832b6/"
-                    className="p-2 sm:p-2.5 md:p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition-colors duration-200"
+                    className="p-2.5 sm:p-3 bg-blue-500/15 rounded-xl hover:bg-blue-500/25 border border-blue-500/30 hover:border-blue-500/50 transition-all duration-200"
                     target="_blank" rel="noopener noreferrer"
                     aria-label="LinkedIn"
                   >
-                    <FaLinkedin className="text-gray-200 w-4 h-4 sm:w-5 sm:h-5 md:text-lg" />
+                    <FaLinkedin className="text-blue-400 w-4 h-4 sm:w-5 sm:h-5" />
                   </a>
                   <a
                     href="https://github.com/khanzadigithubid/"
-                    className="p-2 sm:p-2.5 md:p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition-colors duration-200"
+                    className="p-2.5 sm:p-3 bg-gray-700/60 rounded-xl hover:bg-purple-500/20 hover:border-purple-500/40 border border-gray-600/50 transition-all duration-200"
                     target="_blank" rel="noopener noreferrer"
                     aria-label="GitHub"
                   >
@@ -352,7 +352,7 @@ export default function Contact() {
                   </a>
                   <a
                     href="https://x.com/Khanzadi0099"
-                    className="p-2 sm:p-2.5 md:p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition-colors duration-200"
+                    className="p-2.5 sm:p-3 bg-gray-700/60 rounded-xl hover:bg-purple-500/20 hover:border-purple-500/40 border border-gray-600/50 transition-all duration-200"
                     target="_blank" rel="noopener noreferrer"
                     aria-label="X (Twitter)"
                   >
@@ -368,5 +368,8 @@ export default function Contact() {
     </>
   );
 }
+
+
+
 
 

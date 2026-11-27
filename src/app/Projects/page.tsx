@@ -173,7 +173,7 @@ const Project = () => {
 
           {/* Stats */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-12 md:mb-16">
-            <div className="flex items-center space-x-3 sm:space-x-4 p-4 sm:p-5 bg-gray-800 rounded-lg sm:rounded-xl shadow-lg border border-gray-700 card-lift">
+            <div className="flex items-center gap-4 p-4 sm:p-5 bg-gray-800/60 backdrop-blur-sm rounded-xl shadow-lg border border-gray-700/80 card-lift hover:border-purple-500/40 transition-all duration-300">
               <div className="p-2 sm:p-3 bg-gray-700 rounded-lg flex-shrink-0">
                 <FaCode className="text-gray-200 text-lg sm:text-xl" />
               </div>
@@ -182,7 +182,7 @@ const Project = () => {
                 <p className="text-xs sm:text-sm text-gray-400 truncate">{t('projects.completed')}</p>
               </div>
             </div>
-            <div className="flex items-center space-x-3 sm:space-x-4 p-4 sm:p-5 bg-gray-800 rounded-lg sm:rounded-xl shadow-lg border border-gray-700 card-lift">
+            <div className="flex items-center gap-4 p-4 sm:p-5 bg-gray-800/60 backdrop-blur-sm rounded-xl shadow-lg border border-gray-700/80 card-lift hover:border-purple-500/40 transition-all duration-300">
               <div className="p-2 sm:p-3 bg-gray-700 rounded-lg flex-shrink-0">
                 <FaStar className="text-gray-200 text-lg sm:text-xl" />
               </div>
@@ -191,7 +191,7 @@ const Project = () => {
                 <p className="text-xs sm:text-sm text-gray-400 truncate">{t('projects.qualitySub')}</p>
               </div>
             </div>
-            <div className="flex items-center space-x-3 sm:space-x-4 p-4 sm:p-5 bg-gray-800 rounded-lg sm:rounded-xl shadow-lg border border-gray-700 card-lift">
+            <div className="flex items-center gap-4 p-4 sm:p-5 bg-gray-800/60 backdrop-blur-sm rounded-xl shadow-lg border border-gray-700/80 card-lift hover:border-purple-500/40 transition-all duration-300">
               <div className="p-2 sm:p-3 bg-gray-700 rounded-lg flex-shrink-0">
                 <FaRegClock className="text-gray-200 text-lg sm:text-xl" />
               </div>
@@ -233,7 +233,7 @@ const Project = () => {
                   data-aos="fade-up"
                   data-aos-duration={400 + (index % 4) * 50}
                 >
-                  <div className="group flex flex-col h-full bg-gray-800 rounded-xl shadow-xl card-lift overflow-hidden border border-gray-700 hover:border-purple-500/60 transition-all duration-300">
+                  <div className="group flex flex-col h-full bg-gray-800/60 backdrop-blur-sm rounded-xl shadow-xl card-lift overflow-hidden border border-gray-700/80 hover:border-purple-500/60 transition-all duration-300">
 
                     {/* Image */}
                     <div
@@ -293,7 +293,7 @@ const Project = () => {
                     </div>
 
                     {/* Card Body */}
-                    <div className="flex flex-col flex-1 p-4 sm:p-5">
+                    <div className="flex flex-col flex-1 p-4 sm:p-5 bg-gray-800/80">
 
                       {/* Category badge */}
                       <div className="mb-2">
@@ -348,7 +348,7 @@ const Project = () => {
             <div className="text-center mt-8 sm:mt-10 md:mt-12">
               <button
                 onClick={() => setShowAll(!showAll)}
-                className="inline-flex items-center px-6 py-3 sm:px-8 sm:py-3.5 bg-white text-black rounded-lg hover:bg-gray-200 transition-all duration-300 shadow-lg hover:shadow-xl text-sm md:text-base font-medium"
+                className="inline-flex items-center gap-2 px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl bg-gray-800/60 backdrop-blur-sm border border-gray-700/80 hover:border-purple-500/50 text-gray-300 hover:text-white text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 shadow-md hover:shadow-lg"
               >
                 {showAll
                   ? t('projects.showLess')
@@ -374,3 +374,5 @@ const Project = () => {
 };
 
 export default Project;
+
+

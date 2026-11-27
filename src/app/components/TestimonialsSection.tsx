@@ -15,8 +15,12 @@ export default function TestimonialsSection() {
   }, []);
 
   return (
-    <section className="py-12 sm:py-16 md:py-24 bg-black transition-colors duration-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-12">
+    <section className="py-14 sm:py-20 md:py-28 bg-gradient-to-b from-gray-900 to-black transition-colors duration-300 relative overflow-hidden">
+      {/* Subtle background accent */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-purple-600/5 blur-[120px]" />
+      </div>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         {/* Header Section */}
         <div className="text-center mb-12 sm:mb-16 md:mb-20">
           <div className="inline-block mb-3 sm:mb-4">
