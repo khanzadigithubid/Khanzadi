@@ -9,167 +9,129 @@ import LanguageSwitcher from '../../components/LanguageSwitcher';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 
-function ThemeToggle({ size = 'default' }: { size?: 'default' | 'mobile' }) {
+function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
-  const isLarge = size === 'mobile';
   return (
     <button
       onClick={toggleTheme}
-      className={`relative ${isLarge ? 'w-10 h-10' : 'w-9 h-9'} rounded-lg border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/8 flex items-center justify-center transition-all duration-200`}
+      className="w-8 h-8 rounded-md border border-white/[0.08] flex items-center justify-center text-white/40 hover:text-white/70 hover:border-white/15 transition-all duration-200"
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      <div className={`relative ${isLarge ? 'w-5 h-5' : 'w-4 h-4'}`}>
-        <FaSun className={`absolute inset-0 text-amber-400 transition-all duration-300 ${theme === 'dark' ? 'opacity-0 scale-50' : 'opacity-100 scale-100'}`} />
-        <FaMoon className={`absolute inset-0 text-slate-300 transition-all duration-300 ${theme === 'dark' ? 'opacity-100 scale-100' : 'opacity-0 scale-50'}`} />
-      </div>
+      {theme === 'dark'
+        ? <FaSun className="w-3.5 h-3.5 text-amber-400" />
+        : <FaMoon className="w-3.5 h-3.5 text-slate-300" />
+      }
     </button>
   );
 }
-
 const DynamicThemeToggle = dynamic(() => Promise.resolve(ThemeToggle), { ssr: false });
 
 export default function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const mobileNavRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const fn = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', fn);
+    return () => window.removeEventListener('scroll', fn);
   }, []);
 
   useEffect(() => {
-    if (!isMobileMenuOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeMobileMenu();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    mobileNavRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isMobileMenuOpen]);
+    if (!open) return;
+    const fn = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+    window.addEventListener('keydown', fn);
+    navRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
+    return () => window.removeEventListener('keydown', fn);
+  }, [open]);
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(prev => !prev);
-    document.body.style.overflow = isMobileMenuOpen ? 'unset' : 'hidden';
-  };
+  const close = () => { setOpen(false); document.body.style.overflow = 'unset'; };
+  const toggle = () => { const next = !open; setOpen(next); document.body.style.overflow = next ? 'hidden' : 'unset'; };
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-    document.body.style.overflow = 'unset';
-  };
-
-  const navItems = [
-    { label: t('nav.home'),     path: "/" },
-    { label: t('nav.about'),    path: "/About" },
-    { label: t('nav.skills'),   path: "/Skills" },
-    { label: t('nav.projects'), path: "/Projects" },
-    { label: t('nav.services'), path: "/Services" },
-    { label: t('nav.contact'),  path: "/Contact" },
+  const links = [
+    { label: t('nav.home'),     path: '/' },
+    { label: t('nav.about'),    path: '/About' },
+    { label: t('nav.skills'),   path: '/Skills' },
+    { label: t('nav.projects'), path: '/Projects' },
+    { label: t('nav.services'), path: '/Services' },
+    { label: t('nav.contact'),  path: '/Contact' },
   ];
 
   return (
-    <header className={`sticky top-0 z-40 transition-all duration-300 ${isScrolled ? 'bg-[#0a0a0a]/90 backdrop-blur-md border-b border-white/[0.06]' : 'bg-transparent border-b border-transparent'}`}>
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-violet-600 focus:text-white focus:rounded-lg focus:text-sm">
+    <header className={`sticky top-0 z-40 transition-all duration-300 ${scrolled ? 'bg-[#080808]/95 backdrop-blur-md border-b border-white/[0.05]' : 'bg-transparent border-b border-transparent'}`}>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-1.5 focus:bg-violet-600 focus:text-white focus:rounded-md focus:text-xs">
         {t('accessibility.skipToMain')}
       </a>
 
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <div className="flex items-center justify-between h-16">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8">
+        <div className="flex items-center justify-between h-14">
 
           {/* Brand */}
-          <Link href="/" aria-label="Khanzadi Wazir Ali — Home" className="flex items-center gap-2.5 group">
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white font-bold text-xs tracking-tight shadow-lg shadow-violet-900/40">
+          <Link href="/" className="group flex items-center gap-2">
+            <span className="w-7 h-7 rounded-md bg-violet-600 flex items-center justify-center text-white font-bold text-[10px] tracking-tight">
               KW
             </span>
-            <span className="hidden sm:block text-sm font-semibold text-white/90 group-hover:text-white transition-colors duration-200">
-              Khanzadi
+            <span className="hidden sm:block text-sm font-medium text-white/60 group-hover:text-white/90 transition-colors duration-200 font-mono">
+              khanzadi.dev
             </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => {
-              const isActive = pathname === item.path;
+          {/* Desktop nav */}
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-0.5">
+            {links.map(({ label, path }) => {
+              const active = pathname === path;
               return (
-                <Link
-                  key={item.path}
-                  href={item.path}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`relative px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                    isActive
-                      ? 'text-white bg-white/8'
-                      : 'text-white/50 hover:text-white/90 hover:bg-white/5'
-                  }`}
+                <Link key={path} href={path} aria-current={active ? 'page' : undefined}
+                  className={`px-3 py-1.5 text-sm rounded-md transition-all duration-150 ${active ? 'text-white bg-white/[0.07]' : 'text-white/40 hover:text-white/80 hover:bg-white/[0.04]'}`}
                 >
-                  {item.label}
-                  {isActive && (
-                    <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-violet-400" />
-                  )}
+                  {label}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right side */}
-          <div className="hidden md:flex items-center gap-2">
+          {/* Right */}
+          <div className="hidden md:flex items-center gap-1.5">
             <DynamicThemeToggle />
             <LanguageSwitcher />
           </div>
 
-          {/* Mobile hamburger */}
+          {/* Mobile toggle */}
           <button
-            className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/8 transition-all duration-200"
-            onClick={toggleMobileMenu}
-            aria-label={isMobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
-            aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-navigation"
+            onClick={toggle}
+            aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            className="md:hidden w-8 h-8 flex items-center justify-center rounded-md border border-white/[0.08] text-white/40 hover:text-white/70 transition-all duration-200"
           >
-            <div className="relative w-4 h-3.5">
-              <span className={`absolute block h-px bg-white/80 transition-all duration-300 ${isMobileMenuOpen ? 'w-4 rotate-45 top-1.5' : 'w-4 top-0'}`} />
-              <span className={`absolute block h-px bg-white/80 top-1.5 transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0 w-0' : 'opacity-100 w-3'}`} />
-              <span className={`absolute block h-px bg-white/80 transition-all duration-300 ${isMobileMenuOpen ? 'w-4 -rotate-45 top-1.5' : 'w-4 top-3'}`} />
+            <div className="relative w-3.5 h-2.5">
+              <span className={`absolute block h-px bg-current transition-all duration-250 ${open ? 'w-3.5 rotate-45 top-[5px]' : 'w-3.5 top-0'}`} />
+              <span className={`absolute block h-px bg-current top-[5px] transition-all duration-250 ${open ? 'opacity-0 w-0' : 'opacity-100 w-2.5'}`} />
+              <span className={`absolute block h-px bg-current transition-all duration-250 ${open ? 'w-3.5 -rotate-45 top-[5px]' : 'w-3.5 top-[10px]'}`} />
             </div>
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
-      <div
-        className={`md:hidden fixed inset-0 top-16 z-[45] transition-all duration-300 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}
-      >
-        <div className="absolute inset-0 bg-[#0a0a0a]/98 backdrop-blur-xl" onClick={closeMobileMenu} aria-hidden="true" />
-        <nav
-          id="mobile-navigation"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Navigation menu"
-          ref={mobileNavRef}
-          className="relative flex flex-col items-center justify-center h-full gap-2 px-6 pb-16"
-        >
-          {navItems.map((item, index) => {
-            const isActive = pathname === item.path;
+      {/* Mobile nav */}
+      <div id="mobile-nav" className={`md:hidden fixed inset-0 top-14 z-[45] transition-all duration-250 ${open ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}>
+        <div className="absolute inset-0 bg-[#080808]/98 backdrop-blur-xl" onClick={close} aria-hidden />
+        <nav ref={navRef} role="dialog" aria-modal="true" className="relative flex flex-col items-center justify-center h-full gap-1 pb-16">
+          {links.map(({ label, path }, i) => {
+            const active = pathname === path;
             return (
-              <Link
-                key={item.path}
-                href={item.path}
-                aria-current={isActive ? 'page' : undefined}
-                onClick={closeMobileMenu}
-                className={`w-full max-w-xs text-center py-4 text-xl font-semibold rounded-xl transition-all duration-200 ${isActive ? 'text-white bg-white/8' : 'text-white/50 hover:text-white hover:bg-white/5'}`}
-                style={{
-                  transitionDelay: isMobileMenuOpen ? `${index * 50}ms` : '0ms',
-                  opacity: isMobileMenuOpen ? 1 : 0,
-                  transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(-12px)',
-                }}
+              <Link key={path} href={path} onClick={close} aria-current={active ? 'page' : undefined}
+                className={`w-full max-w-xs text-center py-3.5 text-lg font-medium rounded-xl transition-all duration-150 ${active ? 'text-white bg-white/[0.07]' : 'text-white/40 hover:text-white hover:bg-white/[0.04]'}`}
+                style={{ transitionDelay: open ? `${i * 40}ms` : '0ms', opacity: open ? 1 : 0, transform: open ? 'translateY(0)' : 'translateY(-10px)' }}
               >
-                {item.label}
+                {label}
               </Link>
             );
           })}
-          <div className="flex items-center gap-3 mt-6">
-            <DynamicThemeToggle size="mobile" />
+          <div className="flex gap-2 mt-4">
+            <DynamicThemeToggle />
             <LanguageSwitcher />
           </div>
         </nav>
