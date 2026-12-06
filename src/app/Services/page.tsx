@@ -61,12 +61,12 @@ const services = [
 export default function Services() {
   return (
     <div style={{ background: '#0A0A0F', minHeight: '100vh' }} className="noise">
-      <div className="max-w-6xl mx-auto px-6 lg:px-10 pt-28 pb-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-24 sm:pt-28 pb-16 sm:pb-24">
 
-        {/* Header */}
-        <div className="mb-14">
-          <p className="section-label mb-4">What I offer</p>
-          <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-4">
+        {/* ── Header ── */}
+        <div className="mb-10 sm:mb-14">
+          <p className="section-label mb-3 sm:mb-4">What I offer</p>
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-white leading-tight mb-3 sm:mb-4">
             Services<span className="gradient-text">.</span>
           </h1>
           <p className="text-sm max-w-xl leading-relaxed" style={{ color: 'rgba(232,232,240,0.45)' }}>
@@ -74,22 +74,28 @@ export default function Services() {
           </p>
         </div>
 
-        {/* Services grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        {/* ── Services grid ── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           {services.map((svc) => (
             <div
               key={svc.num}
-              className="glass glass-hover rounded-2xl p-6 flex flex-col relative overflow-hidden group"
+              className="glass glass-hover rounded-2xl p-5 sm:p-6 flex flex-col relative overflow-hidden group"
             >
               {/* Top accent line */}
-              <div className="absolute top-0 left-0 right-0 h-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: `linear-gradient(to right, ${svc.accent}, transparent)` }} />
+              <div
+                className="absolute top-0 left-0 right-0 h-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{ background: `linear-gradient(to right, ${svc.accent}, transparent)` }}
+              />
 
               {/* Icon + number */}
               <div className="flex items-center justify-between mb-5">
                 <div
                   className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{ background: `${svc.accent}18`, border: `1px solid ${svc.accent}30`, color: svc.accent }}
+                  style={{
+                    background: `${svc.accent}18`,
+                    border: `1px solid ${svc.accent}30`,
+                    color: svc.accent,
+                  }}
                 >
                   <svc.Icon className="w-5 h-5" />
                 </div>
@@ -97,13 +103,16 @@ export default function Services() {
               </div>
 
               <h2 className="text-base font-black text-white mb-2">{svc.title}</h2>
-              <p className="text-xs leading-relaxed mb-5 flex-1"
-                style={{ color: 'rgba(232,232,240,0.5)' }}>{svc.desc}</p>
+              <p
+                className="text-xs sm:text-sm leading-relaxed mb-5 flex-1"
+                style={{ color: 'rgba(232,232,240,0.5)' }}
+              >
+                {svc.desc}
+              </p>
 
               <ul className="space-y-1.5">
                 {svc.features.map(f => (
-                  <li key={f} className="flex items-center gap-2 text-xs"
-                    style={{ color: 'rgba(232,232,240,0.5)' }}>
+                  <li key={f} className="flex items-center gap-2 text-xs" style={{ color: 'rgba(232,232,240,0.5)' }}>
                     <span className="w-3 h-px flex-shrink-0" style={{ background: svc.accent }} />
                     {f}
                   </li>
@@ -113,22 +122,32 @@ export default function Services() {
           ))}
         </div>
 
-        {/* CTA */}
+        {/* ── CTA card ── */}
         <div
-          className="rounded-2xl p-8 md:p-12 relative overflow-hidden"
-          style={{ background: 'linear-gradient(135deg, rgba(0,212,255,0.08) 0%, rgba(255,45,120,0.08) 100%)', border: '1px solid rgba(255,255,255,0.08)' }}
+          className="rounded-2xl p-7 sm:p-10 relative overflow-hidden"
+          style={{
+            background: 'linear-gradient(135deg, rgba(0,212,255,0.07) 0%, rgba(255,45,120,0.07) 100%)',
+            border: '1px solid rgba(255,255,255,0.08)',
+          }}
         >
-          {/* Blurred glow */}
-          <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full blur-3xl opacity-20"
-            style={{ background: '#00D4FF' }} />
-          <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full blur-3xl opacity-20"
-            style={{ background: '#FF2D78' }} />
+          {/* Background glows */}
+          <div
+            className="absolute -top-12 -right-12 w-40 h-40 rounded-full blur-3xl opacity-20 pointer-events-none"
+            style={{ background: '#00D4FF' }}
+          />
+          <div
+            className="absolute -bottom-12 -left-12 w-40 h-40 rounded-full blur-3xl opacity-20 pointer-events-none"
+            style={{ background: '#FF2D78' }}
+          />
 
           <div className="relative">
-            <h2 className="text-xl md:text-3xl font-black text-white mb-3">
+            <h2 className="text-lg sm:text-2xl md:text-3xl font-black text-white mb-3">
               Have a project in mind?
             </h2>
-            <p className="text-sm mb-7 max-w-lg" style={{ color: 'rgba(232,232,240,0.5)' }}>
+            <p
+              className="text-sm mb-7 max-w-lg leading-relaxed"
+              style={{ color: 'rgba(232,232,240,0.5)' }}
+            >
               Tell me your most painful manual operation. I&apos;ll tell you honestly whether AI or automation can solve it — and how long it would take.
             </p>
             <Link href="/Contact" className="btn-primary inline-flex">
@@ -139,6 +158,7 @@ export default function Services() {
             </Link>
           </div>
         </div>
+
       </div>
     </div>
   );

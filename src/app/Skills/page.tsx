@@ -75,10 +75,10 @@ const categories = [
   },
 ];
 
-const levelLabel: Record<string, string> = {
-  Expert:       '★★★',
-  Advanced:     '★★☆',
-  Intermediate: '★☆☆',
+const levelBadge: Record<string, { label: string; color: string; bg: string }> = {
+  Expert:       { label: 'Expert',       color: '#00ff88', bg: 'rgba(0,255,136,0.1)'  },
+  Advanced:     { label: 'Advanced',     color: '#00D4FF', bg: 'rgba(0,212,255,0.1)'  },
+  Intermediate: { label: 'Intermediate', color: '#FFB800', bg: 'rgba(255,184,0,0.1)'  },
 };
 
 export default function Skills() {
@@ -145,8 +145,14 @@ export default function Skills() {
                 <div key={skill.name}>
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm font-medium text-white/80">{skill.name}</span>
-                    <span className="text-[10px] font-mono" style={{ color: cat.accent }}>
-                      {levelLabel[skill.level]} {skill.level}
+                    <span
+                      className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                      style={{
+                        color: levelBadge[skill.level].color,
+                        background: levelBadge[skill.level].bg,
+                      }}
+                    >
+                      {levelBadge[skill.level].label}
                     </span>
                   </div>
                   {/* Progress bar */}
