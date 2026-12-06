@@ -1,52 +1,110 @@
 "use client";
 
-import { FaCode, FaPaintBrush, FaMobileAlt, FaCheckCircle, FaArrowRight, FaShoppingCart, FaBullhorn, FaPalette, FaRobot } from 'react-icons/fa';
 import Link from "next/link";
-import Breadcrumbs from '../components/Breadcrumbs';
-import { useLanguage } from '../../context/LanguageContext';
+import {
+  FaRobot, FaCode, FaShoppingBag,
+  FaComments, FaBullhorn,
+} from 'react-icons/fa';
+import { SiN8N } from 'react-icons/si';
+
+const services = [
+  {
+    num: '01',
+    title: 'AI Agent Development',
+    desc: 'Custom AI agents and multi-agent systems that automate entire workflows — from data ingestion to decisions to reporting.',
+    features: ['LangChain / LlamaIndex agents', 'RAG pipelines + ChromaDB', 'Multi-model orchestration'],
+    accent: '#00D4FF',
+    Icon: FaRobot,
+  },
+  {
+    num: '02',
+    title: 'Full Stack Web Dev',
+    desc: 'Production-grade web apps with Next.js, TypeScript, and FastAPI — fast, accessible, built to scale.',
+    features: ['Next.js + TypeScript', 'FastAPI / Node.js backends', 'PostgreSQL + Prisma'],
+    accent: '#FF2D78',
+    Icon: FaCode,
+  },
+  {
+    num: '03',
+    title: 'Shopify Development',
+    desc: 'End-to-end Shopify stores with custom themes, apps, and AI-powered product discovery.',
+    features: ['Custom Shopify themes', 'Shopify APIs & webhooks', 'AI product recommendations'],
+    accent: '#00ff88',
+    Icon: FaShoppingBag,
+  },
+  {
+    num: '04',
+    title: 'Workflow Automation',
+    desc: 'Replace manual ops with n8n and Make.com pipelines — connecting your tools, APIs, and AI models.',
+    features: ['n8n / Make.com flows', 'Zapier integrations', 'Custom API connectors'],
+    accent: '#7B4FFF',
+    Icon: SiN8N,
+  },
+  {
+    num: '05',
+    title: 'AI Chatbot & Support',
+    desc: 'Intelligent chatbots trained on your data — handling queries, booking, and qualifying leads 24/7.',
+    features: ['RAG-powered knowledge base', 'WhatsApp / Web integration', 'Human handoff logic'],
+    accent: '#FFB800',
+    Icon: FaComments,
+  },
+  {
+    num: '06',
+    title: 'Digital Marketing',
+    desc: 'Data-driven marketing combining AI content, Meta/Google Ads, and SEO to grow your brand.',
+    features: ['Meta & Google Ads', 'AI-powered SEO content', 'Analytics & reporting'],
+    accent: '#FF2D78',
+    Icon: FaBullhorn,
+  },
+];
 
 export default function Services() {
-  const { t } = useLanguage();
-
-  const services = [
-    { icon: FaCode,         title: t('services.webDev'),       desc: t('services.webDevDesc'),       features: [t('services.webDevFeature1'),       t('services.webDevFeature2'),       t('services.webDevFeature3')],       accent: 'hover:border-violet-500/40' },
-    { icon: FaPaintBrush,   title: t('services.webDesign'),    desc: t('services.webDesignDesc'),    features: [t('services.webDesignFeature1'),    t('services.webDesignFeature2'),    t('services.webDesignFeature3')],    accent: 'hover:border-pink-500/40' },
-    { icon: FaMobileAlt,    title: t('services.responsive'),   desc: t('services.responsiveDesc'),   features: [t('services.responsiveFeature1'),   t('services.responsiveFeature2'),   t('services.responsiveFeature3')],   accent: 'hover:border-teal-500/40' },
-    { icon: FaShoppingCart, title: t('services.shopify'),      desc: t('services.shopifyDesc'),      features: [t('services.shopifyFeature1'),      t('services.shopifyFeature2'),      t('services.shopifyFeature3')],      accent: 'hover:border-green-500/40' },
-    { icon: FaRobot,        title: t('services.aiAutomation'), desc: t('services.aiAutomationDesc'), features: [t('services.aiAutomationFeature1'), t('services.aiAutomationFeature2'), t('services.aiAutomationFeature3')], accent: 'hover:border-emerald-500/40' },
-    { icon: FaBullhorn,     title: t('services.marketing'),    desc: t('services.marketingDesc'),    features: [t('services.marketingFeature1'),    t('services.marketingFeature2'),    t('services.marketingFeature3')],    accent: 'hover:border-purple-500/40' },
-    { icon: FaPalette,      title: t('services.canva'),        desc: t('services.canvaDesc'),        features: [t('services.canvaFeature1'),        t('services.canvaFeature2'),        t('services.canvaFeature3')],        accent: 'hover:border-blue-500/40' },
-  ];
-
   return (
-    <>
-      <Breadcrumbs />
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+    <div style={{ background: '#0A0A0F', minHeight: '100vh' }} className="noise">
+      <div className="max-w-6xl mx-auto px-6 lg:px-10 pt-28 pb-24">
 
         {/* Header */}
-        <div className="mb-14" data-aos="fade-up" data-aos-duration="500">
-          <p className="text-xs font-mono text-violet-400 mb-3 tracking-widest uppercase">{t('services.professional')}</p>
-          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-white mb-3">{t('services.title')}</h1>
-          <p className="text-white/45 max-w-xl leading-relaxed">{t('services.subtitle')}</p>
+        <div className="mb-14">
+          <p className="section-label mb-4">What I offer</p>
+          <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-4">
+            Services<span className="gradient-text">.</span>
+          </h1>
+          <p className="text-sm max-w-xl leading-relaxed" style={{ color: 'rgba(232,232,240,0.45)' }}>
+            End-to-end solutions for real business problems. Tell me what hurts — I&apos;ll tell you how to fix it.
+          </p>
         </div>
 
         {/* Services grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {services.map((svc, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+          {services.map((svc) => (
             <div
-              key={i}
-              className={`flex flex-col p-6 rounded-xl border border-white/[0.07] bg-white/[0.02] ${svc.accent} hover:bg-white/[0.03] transition-all duration-300 group`}
-              data-aos="fade-up" data-aos-duration="500" data-aos-delay={`${i * 50}`}
+              key={svc.num}
+              className="glass glass-hover rounded-2xl p-6 flex flex-col relative overflow-hidden group"
             >
-              <div className="w-9 h-9 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mb-4 group-hover:border-white/15 transition-all duration-200">
-                <svc.icon className="w-4 h-4 text-white/50 group-hover:text-white/80 transition-colors duration-200" />
+              {/* Top accent line */}
+              <div className="absolute top-0 left-0 right-0 h-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{ background: `linear-gradient(to right, ${svc.accent}, transparent)` }} />
+
+              {/* Icon + number */}
+              <div className="flex items-center justify-between mb-5">
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center"
+                  style={{ background: `${svc.accent}18`, border: `1px solid ${svc.accent}30`, color: svc.accent }}
+                >
+                  <svc.Icon className="w-5 h-5" />
+                </div>
+                <span className="num-label">{svc.num}</span>
               </div>
-              <h2 className="text-sm font-semibold text-white/85 mb-2">{svc.title}</h2>
-              <p className="text-xs text-white/40 leading-relaxed mb-4 flex-1">{svc.desc}</p>
-              <ul className="space-y-1.5 mt-auto">
-                {svc.features.map((f, j) => (
-                  <li key={j} className="flex items-start gap-2 text-xs text-white/35">
-                    <FaCheckCircle className="w-3 h-3 text-violet-400/60 flex-shrink-0 mt-0.5" />
+
+              <h2 className="text-base font-black text-white mb-2">{svc.title}</h2>
+              <p className="text-xs leading-relaxed mb-5 flex-1"
+                style={{ color: 'rgba(232,232,240,0.5)' }}>{svc.desc}</p>
+
+              <ul className="space-y-1.5">
+                {svc.features.map(f => (
+                  <li key={f} className="flex items-center gap-2 text-xs"
+                    style={{ color: 'rgba(232,232,240,0.5)' }}>
+                    <span className="w-3 h-px flex-shrink-0" style={{ background: svc.accent }} />
                     {f}
                   </li>
                 ))}
@@ -56,18 +114,32 @@ export default function Services() {
         </div>
 
         {/* CTA */}
-        <div className="mt-14 p-8 sm:p-10 rounded-2xl border border-white/[0.07] bg-white/[0.02] text-center" data-aos="fade-up" data-aos-duration="500">
-          <h2 className="text-xl sm:text-2xl font-serif font-bold text-white mb-2">Ready to Build Something?</h2>
-          <p className="text-sm text-white/40 mb-6 max-w-md mx-auto">Let&apos;s discuss your project and find the best solution.</p>
-          <Link
-            href="/Contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold transition-all duration-200 shadow-lg shadow-violet-900/30 group"
-          >
-            {t('services.getStarted')}
-            <FaArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform duration-200" />
-          </Link>
+        <div
+          className="rounded-2xl p-8 md:p-12 relative overflow-hidden"
+          style={{ background: 'linear-gradient(135deg, rgba(0,212,255,0.08) 0%, rgba(255,45,120,0.08) 100%)', border: '1px solid rgba(255,255,255,0.08)' }}
+        >
+          {/* Blurred glow */}
+          <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full blur-3xl opacity-20"
+            style={{ background: '#00D4FF' }} />
+          <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full blur-3xl opacity-20"
+            style={{ background: '#FF2D78' }} />
+
+          <div className="relative">
+            <h2 className="text-xl md:text-3xl font-black text-white mb-3">
+              Have a project in mind?
+            </h2>
+            <p className="text-sm mb-7 max-w-lg" style={{ color: 'rgba(232,232,240,0.5)' }}>
+              Tell me your most painful manual operation. I&apos;ll tell you honestly whether AI or automation can solve it — and how long it would take.
+            </p>
+            <Link href="/Contact" className="btn-primary inline-flex">
+              Start the conversation
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </Link>
+          </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

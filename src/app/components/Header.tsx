@@ -1,36 +1,12 @@
 'use client';
 
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { FaSun, FaMoon } from 'react-icons/fa';
-import dynamic from 'next/dynamic';
-import LanguageSwitcher from '../../components/LanguageSwitcher';
-import { useLanguage } from '../../context/LanguageContext';
-import { useTheme } from '../context/ThemeContext';
-
-function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
-  return (
-    <button
-      onClick={toggleTheme}
-      className="w-8 h-8 rounded-md border border-white/[0.08] flex items-center justify-center text-white/40 hover:text-white/70 hover:border-white/15 transition-all duration-200"
-      aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-    >
-      {theme === 'dark'
-        ? <FaSun className="w-3.5 h-3.5 text-amber-400" />
-        : <FaMoon className="w-3.5 h-3.5 text-slate-300" />
-      }
-    </button>
-  );
-}
-const DynamicThemeToggle = dynamic(() => Promise.resolve(ThemeToggle), { ssr: false });
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen]       = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const navRef = useRef<HTMLDivElement>(null);
-  const { t } = useLanguage();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -39,101 +15,147 @@ export default function Header() {
     return () => window.removeEventListener('scroll', fn);
   }, []);
 
+  useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
-    if (!open) return;
-    const fn = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
-    window.addEventListener('keydown', fn);
-    navRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
-    return () => window.removeEventListener('keydown', fn);
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
   }, [open]);
 
-  const close = () => { setOpen(false); document.body.style.overflow = 'unset'; };
-  const toggle = () => { const next = !open; setOpen(next); document.body.style.overflow = next ? 'hidden' : 'unset'; };
-
   const links = [
-    { label: t('nav.home'),     path: '/' },
-    { label: t('nav.about'),    path: '/About' },
-    { label: t('nav.skills'),   path: '/Skills' },
-    { label: t('nav.projects'), path: '/Projects' },
-    { label: t('nav.services'), path: '/Services' },
-    { label: t('nav.contact'),  path: '/Contact' },
+    { label: 'About',    href: '/About' },
+    { label: 'Work',     href: '/Projects' },
+    { label: 'Skills',   href: '/Skills' },
+    { label: 'Services', href: '/Services' },
+    { label: 'Contact',  href: '/Contact' },
   ];
 
   return (
-    <header className={`sticky top-0 z-40 transition-all duration-300 ${scrolled ? 'bg-[#080808]/95 backdrop-blur-md border-b border-white/[0.05]' : 'bg-transparent border-b border-transparent'}`}>
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-1.5 focus:bg-violet-600 focus:text-white focus:rounded-md focus:text-xs">
-        {t('accessibility.skipToMain')}
-      </a>
+    <header
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      style={{
+        background: scrolled ? 'rgba(10,10,15,0.92)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(20px)' : 'none',
+        borderBottom: scrolled ? '1px solid rgba(255,255,255,0.05)' : '1px solid transparent',
+      }}
+    >
+      <div className="max-w-6xl mx-auto px-6 lg:px-10">
+        <div className="flex items-center justify-between h-16">
 
-      <div className="max-w-4xl mx-auto px-5 sm:px-8">
-        <div className="flex items-center justify-between h-14">
-
-          {/* Brand */}
-          <Link href="/" className="group flex items-center gap-2">
-            <span className="w-7 h-7 rounded-md bg-violet-600 flex items-center justify-center text-white font-bold text-[10px] tracking-tight">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-3 group">
+            <div
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black"
+              style={{ background: 'linear-gradient(135deg,#00D4FF,#FF2D78)', color: '#0A0A0F' }}
+            >
               KW
-            </span>
-            <span className="hidden sm:block text-sm font-medium text-white/60 group-hover:text-white/90 transition-colors duration-200 font-mono">
+            </div>
+            <span
+              className="hidden sm:block text-sm font-semibold transition-colors duration-200 group-hover:text-white"
+              style={{ color: 'rgba(232,232,240,0.5)' }}
+            >
               khanzadi.dev
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-0.5">
-            {links.map(({ label, path }) => {
-              const active = pathname === path;
+          <nav className="hidden md:flex items-center gap-1">
+            {links.map(({ label, href }) => {
+              const active = pathname === href || (href !== '/' && pathname.startsWith(href));
               return (
-                <Link key={path} href={path} aria-current={active ? 'page' : undefined}
-                  className={`px-3 py-1.5 text-sm rounded-md transition-all duration-150 ${active ? 'text-white bg-white/[0.07]' : 'text-white/40 hover:text-white/80 hover:bg-white/[0.04]'}`}
+                <Link
+                  key={href}
+                  href={href}
+                  className="relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200"
+                  style={{
+                    color: active ? '#fff' : 'rgba(232,232,240,0.45)',
+                    background: active ? 'rgba(255,255,255,0.06)' : 'transparent',
+                  }}
                 >
                   {label}
+                  {active && (
+                    <span
+                      className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
+                      style={{ background: '#00D4FF' }}
+                    />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right */}
-          <div className="hidden md:flex items-center gap-1.5">
-            <DynamicThemeToggle />
-            <LanguageSwitcher />
-          </div>
-
-          {/* Mobile toggle */}
-          <button
-            onClick={toggle}
-            aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            className="md:hidden w-8 h-8 flex items-center justify-center rounded-md border border-white/[0.08] text-white/40 hover:text-white/70 transition-all duration-200"
-          >
-            <div className="relative w-3.5 h-2.5">
-              <span className={`absolute block h-px bg-current transition-all duration-250 ${open ? 'w-3.5 rotate-45 top-[5px]' : 'w-3.5 top-0'}`} />
-              <span className={`absolute block h-px bg-current top-[5px] transition-all duration-250 ${open ? 'opacity-0 w-0' : 'opacity-100 w-2.5'}`} />
-              <span className={`absolute block h-px bg-current transition-all duration-250 ${open ? 'w-3.5 -rotate-45 top-[5px]' : 'w-3.5 top-[10px]'}`} />
+          {/* CTA + mobile toggle */}
+          <div className="flex items-center gap-3">
+            {/* Available pill */}
+            <div
+              className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium"
+              style={{ background: 'rgba(0,255,136,0.08)', border: '1px solid rgba(0,255,136,0.18)', color: '#00ff88' }}
+            >
+              <span className="pulse-dot w-1.5 h-1.5 rounded-full bg-[#00ff88]" />
+              Available
             </div>
-          </button>
+
+            <Link href="/Contact" className="hidden md:flex btn-primary text-sm px-5 py-2">
+              Let&apos;s talk
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </Link>
+
+            {/* Mobile hamburger */}
+            <button
+              onClick={() => setOpen(v => !v)}
+              aria-label="Toggle menu"
+              className="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-lg"
+              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+            >
+              <span className="block w-4 h-px bg-white/70 transition-all duration-200"
+                style={{ transform: open ? 'translateY(4px) rotate(45deg)' : 'none' }} />
+              <span className="block w-4 h-px bg-white/70 transition-all duration-200"
+                style={{ opacity: open ? 0 : 1, width: open ? 0 : 16 }} />
+              <span className="block w-4 h-px bg-white/70 transition-all duration-200"
+                style={{ transform: open ? 'translateY(-8px) rotate(-45deg)' : 'none' }} />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile nav */}
-      <div id="mobile-nav" className={`md:hidden fixed inset-0 top-14 z-[45] transition-all duration-250 ${open ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}>
-        <div className="absolute inset-0 bg-[#080808]/98 backdrop-blur-xl" onClick={close} aria-hidden />
-        <nav ref={navRef} role="dialog" aria-modal="true" className="relative flex flex-col items-center justify-center h-full gap-1 pb-16">
-          {links.map(({ label, path }, i) => {
-            const active = pathname === path;
+      {/* Mobile menu */}
+      <div
+        className="md:hidden fixed inset-0 top-16 z-40 transition-all duration-300"
+        style={{ opacity: open ? 1 : 0, pointerEvents: open ? 'auto' : 'none' }}
+      >
+        <div
+          className="absolute inset-0 cursor-pointer"
+          style={{ background: 'rgba(10,10,15,0.95)', backdropFilter: 'blur(20px)' }}
+          onClick={() => setOpen(false)}
+        />
+        <nav className="relative flex flex-col items-center justify-center h-full gap-2 pb-16">
+          {links.map(({ label, href }, i) => {
+            const active = pathname === href || (href !== '/' && pathname.startsWith(href));
             return (
-              <Link key={path} href={path} onClick={close} aria-current={active ? 'page' : undefined}
-                className={`w-full max-w-xs text-center py-3.5 text-lg font-medium rounded-xl transition-all duration-150 ${active ? 'text-white bg-white/[0.07]' : 'text-white/40 hover:text-white hover:bg-white/[0.04]'}`}
-                style={{ transitionDelay: open ? `${i * 40}ms` : '0ms', opacity: open ? 1 : 0, transform: open ? 'translateY(0)' : 'translateY(-10px)' }}
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setOpen(false)}
+                className="text-xl font-semibold py-3 px-8 rounded-xl transition-all duration-200"
+                style={{
+                  color: active ? '#00D4FF' : 'rgba(232,232,240,0.6)',
+                  background: active ? 'rgba(0,212,255,0.08)' : 'transparent',
+                  transitionDelay: open ? `${i * 50}ms` : '0ms',
+                  transform: open ? 'translateY(0)' : 'translateY(-16px)',
+                  opacity: open ? 1 : 0,
+                }}
               >
                 {label}
               </Link>
             );
           })}
-          <div className="flex gap-2 mt-4">
-            <DynamicThemeToggle />
-            <LanguageSwitcher />
-          </div>
+          <Link href="/Contact"
+            className="btn-primary mt-4"
+            onClick={() => setOpen(false)}
+          >
+            Let&apos;s talk
+          </Link>
         </nav>
       </div>
     </header>

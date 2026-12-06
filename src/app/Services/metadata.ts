@@ -1,29 +1,12 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Services - Khanzadi Wazir Ali',
-  description: 'Professional web development services including web design, responsive development, Shopify development, digital marketing, and custom web applications.',
-  keywords: ['Web Development Services', 'Web Design', 'Shopify Development', 'Digital Marketing', 'Responsive Design', 'Custom Web Applications'],
-  authors: [{ name: 'Khanzadi Wazir Ali' }],
-  openGraph: {
-    title: 'Services - Khanzadi Wazir Ali',
-    description: 'Comprehensive web solutions and digital services for your business',
-    url: 'https://khanzadi.vercel.app/Services',
-    siteName: 'Khanzadi Wazir Ali Portfolio',
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Services - Khanzadi Wazir Ali',
-    description: 'Professional web development, design, and digital marketing services',
-    creator: '@Khanzadi0099',
-  },
-  alternates: {
-    canonical: 'https://khanzadi.vercel.app/Services',
-  },
+  title: 'Services — Khanzadi Wazir Ali',
+  description: 'AI agent development, full-stack web apps, Shopify stores, n8n workflow automation, AI chatbots, and digital marketing.',
+  keywords: ['AI Services', 'Full Stack Development', 'Shopify Dev', 'n8n Automation', 'AI Chatbot', 'Digital Marketing', 'Khanzadi Wazir Ali'],
+  openGraph: { title: 'Services — Khanzadi Wazir Ali', url: 'https://khanzadi.vercel.app/Services', type: 'website' },
+  twitter: { card: 'summary', title: 'Services — Khanzadi Wazir Ali', creator: '@Khanzadi0099' },
+  alternates: { canonical: 'https://khanzadi.vercel.app/Services' },
 };
 
-export default function ServicesMetadata() {
-  return null;
-}
+export default function ServicesMetadata() { return null; }

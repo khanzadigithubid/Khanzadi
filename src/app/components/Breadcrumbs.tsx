@@ -2,76 +2,47 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FaChevronRight, FaHome } from 'react-icons/fa';
-import { useLanguage } from '../../context/LanguageContext';
 
 export default function Breadcrumbs() {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  if (pathname === '/') return null;
 
-  // Generate breadcrumb items from pathname
-  const generateBreadcrumbs = () => {
-    const paths = pathname.split('/').filter(Boolean);
-
-    const breadcrumbs: Array<{ name: string; path: string; icon: JSX.Element | null }> = [
-      { name: t('breadcrumbs.home'), path: '/', icon: <FaHome className="w-4 h-4" /> }
-    ];
-
-    let currentPath = '';
-    paths.forEach((path) => {
-      currentPath += `/${path}`;
-
-      // Capitalize and format the path name
-      const formattedName = path
-        .split('-')
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
-
-      breadcrumbs.push({
-        name: formattedName,
-        path: currentPath,
-        icon: null
-      });
-    });
-
-    return breadcrumbs;
-  };
-
-  const breadcrumbs = generateBreadcrumbs();
-
-  // Don't show breadcrumbs on home page
-  if (pathname === '/') {
-    return null;
-  }
+  const segments = pathname.split('/').filter(Boolean);
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    ...segments.map((seg, i) => ({
+      name: seg.charAt(0).toUpperCase() + seg.slice(1),
+      path: '/' + segments.slice(0, i + 1).join('/'),
+    })),
+  ];
 
   return (
-    <nav aria-label="Breadcrumb" className="border-b border-white/[0.06] py-3 transition-colors duration-300">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+    <nav
+      aria-label="Breadcrumb"
+      className="border-b py-2.5"
+      style={{ borderColor: 'rgba(255,255,255,0.05)', background: 'rgba(10,10,15,0.5)' }}
+    >
+      <div className="max-w-6xl mx-auto px-6 lg:px-10">
         <ol className="flex items-center gap-1.5 text-xs overflow-x-auto">
-          {breadcrumbs.map((breadcrumb, index) => {
-            const isLast = index === breadcrumbs.length - 1;
-            const isHome = index === 0;
-
+          {crumbs.map((crumb, i) => {
+            const isLast = i === crumbs.length - 1;
             return (
-              <li key={breadcrumb.path} className="flex items-center flex-shrink-0">
-                {index > 0 && (
-                  <FaChevronRight className="w-2.5 h-2.5 mx-1.5 text-white/20 flex-shrink-0" />
+              <li key={crumb.path} className="flex items-center flex-shrink-0">
+                {i > 0 && (
+                  <svg className="w-3 h-3 mx-1.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" aria-hidden="true"
+                    style={{ color: 'rgba(232,232,240,0.15)' }}>
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
                 )}
-
                 {isLast ? (
-                  <span className="font-medium text-white/70 flex items-center gap-1.5" aria-current="page">
-                    {breadcrumb.icon && <span className="text-white/30">{breadcrumb.icon}</span>}
-                    <span className="truncate max-w-[150px] sm:max-w-none">{breadcrumb.name}</span>
+                  <span className="font-medium" style={{ color: 'rgba(232,232,240,0.6)' }} aria-current="page">
+                    {crumb.name}
                   </span>
                 ) : (
-                  <Link
-                    href={breadcrumb.path}
-                    className="text-white/30 hover:text-white/60 transition-colors duration-200 flex items-center gap-1.5"
-                  >
-                    {breadcrumb.icon && <span>{breadcrumb.icon}</span>}
-                    <span className={isHome ? '' : 'truncate max-w-[100px] sm:max-w-none'}>
-                      {breadcrumb.name}
-                    </span>
+                  <Link href={crumb.path}
+                    className="transition-colors duration-200 hover:text-[#00D4FF]"
+                    style={{ color: 'rgba(232,232,240,0.3)' }}>
+                    {crumb.name}
                   </Link>
                 )}
               </li>
@@ -79,16 +50,6 @@ export default function Breadcrumbs() {
           })}
         </ol>
       </div>
-
-      <style jsx>{`
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
     </nav>
   );
 }

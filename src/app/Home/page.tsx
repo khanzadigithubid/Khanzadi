@@ -1,171 +1,270 @@
 "use client";
 
-import { FaGithub, FaLinkedin, FaArrowRight } from 'react-icons/fa';
-import { SiNextdotjs, SiPython, SiTypescript, SiShopify, SiLangchain, SiN8N } from 'react-icons/si';
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from 'react';
-import TestimonialsSection from '../components/TestimonialsSection';
-import { useLanguage } from '../../context/LanguageContext';
+import { FaGithub, FaLinkedin, FaArrowRight, FaRobot } from 'react-icons/fa';
+import {
+  SiLangchain, SiShopify, SiN8N, SiFastapi,
+  SiNextdotjs, SiReact, SiTypescript, SiPython,
+  SiPostgresql, SiNodedotjs,
+} from 'react-icons/si';
+
+const tools = [
+  { label: 'Next.js',    Icon: SiNextdotjs  },
+  { label: 'React',      Icon: SiReact      },
+  { label: 'TypeScript', Icon: SiTypescript },
+  { label: 'Python',     Icon: SiPython     },
+  { label: 'FastAPI',    Icon: SiFastapi    },
+  { label: 'LangChain',  Icon: SiLangchain  },
+  { label: 'n8n',        Icon: SiN8N        },
+  { label: 'OpenAI',     Icon: FaRobot      },
+  { label: 'Shopify',    Icon: SiShopify    },
+  { label: 'PostgreSQL', Icon: SiPostgresql },
+  { label: 'Node.js',    Icon: SiNodedotjs  },
+];
+
+const stats = [
+  { value: '2+',   sub: 'Years building'          },
+  { value: '10+',  sub: 'Projects shipped'         },
+  { value: '6+',   sub: 'Companies worked with'    },
+  { value: '80%+', sub: 'Manual ops automated'     },
+];
+
+const marqueeTags = [
+  'AI Engineering','Full Stack Dev','Next.js','TypeScript','Python',
+  'Shopify','LangChain','n8n','FastAPI','RAG','AI Agents',
+  'Web Automation','PostgreSQL','OpenAI','GIAIC Certified',
+];
 
 export default function Home() {
-  const { t } = useLanguage();
-
-  const tools = [
-    { icon: SiNextdotjs, label: 'Next.js' },
-    { icon: SiPython,    label: 'Python' },
-    { icon: SiTypescript,label: 'TypeScript' },
-    { icon: SiShopify,   label: 'Shopify' },
-    { icon: SiLangchain, label: 'LangChain' },
-    { icon: SiN8N,       label: 'n8n' },
-  ];
-
-  const stats = [
-    { value: '2+',   label: t('home.stats.experience') },
-    { value: '3–4',  label: t('home.stats.shopify') },
-    { value: '80%+', label: t('home.stats.automation') },
-    { value: '40%',  label: t('home.stats.growth') },
-  ];
-
-  const targets = [
-    { who: 'Businesses', what: 'automating operations with AI' },
-    { who: 'E-commerce brands', what: 'scaling with Shopify & automation' },
-    { who: 'Startups', what: 'building intelligent web apps' },
-    { who: 'International clients', what: 'remote AI & full-stack projects' },
-  ];
-
   return (
     <>
-      {/* ── HERO ── */}
-      <section className="max-w-4xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-20">
-        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12 lg:gap-16">
+      {/* ══ HERO ══ */}
+      <section className="relative min-h-screen flex items-center overflow-hidden noise" style={{ background: '#0A0A0F' }}>
 
-          {/* Left */}
-          <div className="flex-1 space-y-8" data-aos="fade-up" data-aos-duration="600">
-            {/* Status */}
-            <div className="inline-flex items-center gap-2 text-xs text-white/35 font-mono">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-              </span>
-              {t('home.available')}
-            </div>
+        {/* Background orbs */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="orb-a absolute w-[600px] h-[600px] rounded-full -top-32 -right-32 opacity-[0.07]"
+            style={{ background: 'radial-gradient(circle, #00D4FF 0%, transparent 70%)' }} />
+          <div className="orb-b absolute w-[500px] h-[500px] rounded-full bottom-0 -left-24 opacity-[0.06]"
+            style={{ background: 'radial-gradient(circle, #FF2D78 0%, transparent 70%)' }} />
+          <div className="orb-c absolute w-[300px] h-[300px] rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.04]"
+            style={{ background: 'radial-gradient(circle, #7B4FFF 0%, transparent 70%)' }} />
+          <div className="absolute inset-0 opacity-[0.025]" style={{
+            backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.5) 1px, transparent 1px)`,
+            backgroundSize: '80px 80px',
+          }} />
+        </div>
 
-            {/* Headline */}
+        <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-10 pt-24 pb-16 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            {/* Left — text */}
             <div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white leading-[1.05] tracking-tight mb-4">
-                {t('home.greeting')}
-              </h1>
-              <p className="text-lg sm:text-xl text-white/35 font-light leading-relaxed">
-                {t('home.title')}
-              </p>
-            </div>
-
-            {/* Description */}
-            <p className="text-base text-white/50 leading-relaxed max-w-lg border-l-2 border-violet-600/40 pl-4">
-              {t('home.description')}
-            </p>
-
-            {/* Tools */}
-            <div className="flex flex-wrap gap-2">
-              {tools.map(({ icon: Icon, label }) => (
-                <span key={label} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-white/[0.07] bg-white/[0.02] text-xs text-white/35 hover:text-white/60 hover:border-white/15 transition-all duration-200 font-mono">
-                  <Icon className="w-3 h-3" />
-                  {label}
+              {/* Status badge */}
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full mb-8 fade-up"
+                style={{ background: 'rgba(0,255,136,0.07)', border: '1px solid rgba(0,255,136,0.15)' }}>
+                <span className="pulse-dot w-1.5 h-1.5 rounded-full bg-[#00ff88] flex-shrink-0" />
+                <span className="text-xs font-medium text-[#00ff88] tracking-wide">
+                  Open to work · Karachi, Pakistan
                 </span>
-              ))}
-            </div>
+              </div>
 
-            {/* Target clients */}
-            <div className="space-y-2">
-              {targets.map(({ who, what }) => (
-                <div key={who} className="flex items-baseline gap-2 text-sm">
-                  <span className="text-white/70 font-semibold">{who}</span>
-                  <span className="text-white/30">—</span>
-                  <span className="text-white/35">{what}</span>
-                </div>
-              ))}
-            </div>
+              {/* Headline */}
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight mb-6 fade-up delay-100">
+                <span className="text-white">I build</span>{' '}
+                <span className="gradient-text">AI systems</span>
+                <br />
+                <span className="text-white">&amp; full-stack</span>
+                <br />
+                <span className="text-white">apps that </span>
+                <span className="gradient-text">ship.</span>
+              </h1>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <MagneticButton>
-                <Link href="/Contact"
-                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold transition-all duration-200"
-                >
-                  {t('home.cta')}
-                  <FaArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform duration-200" />
+              {/* Subline */}
+              <p className="text-base sm:text-lg leading-relaxed mb-8 max-w-lg fade-up delay-200"
+                style={{ color: 'rgba(232,232,240,0.5)' }}>
+                GIAIC-certified AI Engineer &amp; Full Stack Developer. I replace manual operations with
+                autonomous systems — LangChain RAG pipelines, Shopify storefronts, n8n workflows.
+              </p>
+
+              {/* CTAs */}
+              <div className="flex flex-wrap items-center gap-3 mb-10 fade-up delay-300">
+                <Link href="/Projects" className="btn-primary">
+                  View my work <FaArrowRight className="w-3 h-3" />
                 </Link>
-              </MagneticButton>
-              <Link href="/Projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/[0.1] text-white/50 hover:text-white/80 hover:border-white/20 text-sm font-medium transition-all duration-200"
-              >
-                View Work
-              </Link>
-              <div className="flex items-center gap-1.5">
-                <a href="https://github.com/khanzadigithubid/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-                  className="w-8 h-8 flex items-center justify-center rounded-md border border-white/[0.07] text-white/30 hover:text-white/70 hover:border-white/15 transition-all duration-200"
-                ><FaGithub className="w-3.5 h-3.5" /></a>
-                <a href="https://www.linkedin.com/in/khanzadi-wazir-ali-7a97832b6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-                  className="w-8 h-8 flex items-center justify-center rounded-md border border-white/[0.07] text-white/30 hover:text-blue-400 hover:border-blue-500/30 transition-all duration-200"
-                ><FaLinkedin className="w-3.5 h-3.5" /></a>
+                <Link href="/Contact" className="btn-outline">
+                  Get in touch
+                </Link>
+                <div className="flex gap-2 ml-1">
+                  <a href="https://github.com/khanzadigithubid/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                    className="w-9 h-9 flex items-center justify-center rounded-lg glass glass-hover text-white/40 hover:text-white transition-colors">
+                    <FaGithub className="w-4 h-4" />
+                  </a>
+                  <a href="https://www.linkedin.com/in/khanzadi-wazir-ali-7a97832b6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                    className="w-9 h-9 flex items-center justify-center rounded-lg glass glass-hover text-white/40 hover:text-[#0077B5] transition-colors">
+                    <FaLinkedin className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Tools — with real icons */}
+              <div className="fade-up delay-400">
+                <p className="text-xs uppercase tracking-widest mb-3" style={{ color: 'rgba(232,232,240,0.25)' }}>Stack</p>
+                <div className="flex flex-wrap gap-2">
+                  {tools.map(({ label, Icon }) => (
+                    <span key={label} className="inline-flex items-center gap-1.5 tag">
+                      <Icon className="w-3 h-3 flex-shrink-0" />
+                      {label}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Right — Photo */}
-          <div className="flex justify-center lg:justify-end lg:flex-shrink-0" data-aos="fade-left" data-aos-duration="600" data-aos-delay="150">
-            <div className="relative">
-              <div className="absolute -inset-6 bg-violet-600/10 rounded-3xl blur-2xl" />
-              <div className="relative animate-float">
+            {/* Right — photo */}
+            <div className="relative flex justify-center lg:justify-end fade-up delay-200">
+              <div className="absolute inset-0 rounded-2xl opacity-20 blur-3xl"
+                style={{ background: 'linear-gradient(135deg,#00D4FF,#FF2D78)' }} />
+
+              {/* Floating chips */}
+              <div className="float-1 absolute -top-4 -left-4 z-20">
+                <span className="glass inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full text-[#00D4FF] border border-[#00D4FF22]">
+                  <SiLangchain className="w-3 h-3" /> LangChain
+                </span>
+              </div>
+              <div className="float-2 absolute top-1/4 -right-6 z-20">
+                <span className="glass inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full text-[#FF2D78] border border-[#FF2D7822]">
+                  <SiShopify className="w-3 h-3" /> Shopify
+                </span>
+              </div>
+              <div className="float-3 absolute bottom-1/4 -left-6 z-20">
+                <span className="glass inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full text-[#7B4FFF] border border-[#7B4FFF22]">
+                  <SiN8N className="w-3 h-3" /> n8n
+                </span>
+              </div>
+              <div className="float-1 absolute -bottom-4 right-8 z-20">
+                <span className="glass inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full text-[#00ff88] border border-[#00ff8822]">
+                  <SiFastapi className="w-3 h-3" /> FastAPI
+                </span>
+              </div>
+
+              {/* Photo */}
+              <div className="relative w-[280px] sm:w-[340px] lg:w-[400px] aspect-[3/4] rounded-2xl overflow-hidden"
+                style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
                 <Image
                   src="/About.jpg"
                   alt="Khanzadi Wazir Ali — AI Engineer & Full Stack Developer"
-                  width={260} height={260}
-                  className="w-48 h-48 sm:w-60 sm:h-60 rounded-2xl object-cover border border-white/[0.07]"
-                  priority
-                  placeholder="blur"
-                  blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWEREiMxUf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=="
+                  fill priority
+                  className="object-cover object-top"
+                  sizes="(max-width:768px) 280px, (max-width:1024px) 340px, 400px"
                 />
-              </div>
-              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/[0.07] bg-[#080808]/90 backdrop-blur-sm text-xs text-white/40 font-mono whitespace-nowrap">
-                <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                GIAIC Certified
+                <div className="absolute inset-x-0 bottom-0 h-1/3 pointer-events-none"
+                  style={{ background: 'linear-gradient(to top, #0A0A0F 0%, transparent 100%)' }} />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2 px-3 py-2 rounded-xl"
+                  style={{ background: 'rgba(10,10,15,0.85)', border: '1px solid rgba(255,255,255,0.08)', backdropFilter: 'blur(12px)' }}>
+                  <span className="pulse-dot w-1.5 h-1.5 rounded-full bg-[#00ff88] flex-shrink-0" />
+                  <span className="text-[11px] font-semibold text-white/70">GIAIC Certified · Available for work</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ── STATS ── */}
-      <section className="border-y border-white/[0.05]">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((s, i) => (
-              <div key={i} className="text-center md:text-left">
-                <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-mono">{s.value}</div>
-                <div className="text-xs text-white/30 mt-1 leading-tight">{s.label}</div>
+          {/* Stats strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 p-6 rounded-2xl fade-up delay-500"
+            style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
+            {stats.map((s) => (
+              <div key={s.value} className="text-center">
+                <div className="text-2xl sm:text-3xl font-black gradient-text-cyan mb-1">{s.value}</div>
+                <div className="text-xs" style={{ color: 'rgba(232,232,240,0.35)' }}>{s.sub}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <TestimonialsSection />
-    </>
-  );
-}
+      {/* ══ MARQUEE ══ */}
+      <div className="border-y py-3 overflow-hidden" style={{
+        background: '#0E0E16',
+        borderColor: 'rgba(255,255,255,0.05)',
+        maskImage: 'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+      }}>
+        <div className="inline-flex whitespace-nowrap animate-marquee">
+          {[...marqueeTags, ...marqueeTags].map((tag, i) => (
+            <span key={i} className="text-[11px] tracking-[0.18em] uppercase font-medium mx-6"
+              style={{ color: i % 4 === 0 ? '#00D4FF' : i % 4 === 2 ? '#FF2D78' : 'rgba(232,232,240,0.3)' }}>
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
 
-function MagneticButton({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [off, setOff] = useState({ x: 0, y: 0 });
-  const move = (e: React.MouseEvent) => {
-    const r = ref.current!.getBoundingClientRect();
-    setOff({ x: (e.clientX - (r.left + r.width / 2)) * 0.12, y: (e.clientY - (r.top + r.height / 2)) * 0.12 });
-  };
-  return (
-    <div ref={ref} onMouseMove={move} onMouseLeave={() => setOff({ x: 0, y: 0 })}
-      style={{ transform: `translate(${off.x}px,${off.y}px)` }}
-      className="transition-transform duration-150 ease-out"
-    >{children}</div>
+      {/* ══ ABOUT STRIP ══ */}
+      <section className="py-20 md:py-28" style={{ background: '#0A0A0F' }}>
+        <div className="max-w-6xl mx-auto px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_480px] gap-10 items-start">
+
+            <div>
+              <p className="section-label mb-4">About</p>
+              <h2 className="text-3xl md:text-4xl font-black text-white leading-tight mb-6">
+                Building at the intersection of<br />
+                <span className="gradient-text">AI and product.</span>
+              </h2>
+              <p className="text-base leading-relaxed mb-6" style={{ color: 'rgba(232,232,240,0.55)' }}>
+                GIAIC-certified AI Engineer and Full Stack Developer with 2+ years of production experience.
+                I build end-to-end systems — intelligent AI agents, RAG pipelines, Shopify stores, and n8n automation workflows.
+              </p>
+              <p className="text-base leading-relaxed mb-8" style={{ color: 'rgba(232,232,240,0.55)' }}>
+                I study at GIAIC while delivering for real clients.{' '}
+                <span className="text-white font-semibold">
+                  That means I think about outcomes first: what does this cost you, and what does fixing it save?
+                </span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {['GIAIC Certified', 'Claude Academy', 'Flowmingo Partner', 'ADC Part 2', 'Open to Remote'].map(b => (
+                  <span key={b} className="tag">{b}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { value: '2+',   label: 'Years in AI & Dev',      accent: '#00D4FF' },
+                { value: '10+',  label: 'Projects shipped',        accent: '#FF2D78' },
+                { value: '6+',   label: 'Companies worked with',   accent: '#00ff88' },
+                { value: '80%+', label: 'Manual ops automated',    accent: '#7B4FFF' },
+              ].map(c => (
+                <div key={c.label} className="glass glass-hover rounded-2xl p-6 flex flex-col gap-2">
+                  <span className="text-3xl font-black" style={{ color: c.accent }}>{c.value}</span>
+                  <span className="text-xs leading-snug" style={{ color: 'rgba(232,232,240,0.45)' }}>{c.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Who I work with */}
+          <div className="mt-12 pt-10" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+            <p className="text-xs uppercase tracking-widest mb-6" style={{ color: 'rgba(232,232,240,0.25)' }}>
+              Who I work with
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {[
+                { who: 'Business owners',   what: 'AI ops replacement'    },
+                { who: 'E-commerce brands', what: 'Shopify + automation'  },
+                { who: 'Startups',          what: 'Intelligent web apps'  },
+                { who: 'Global clients',    what: 'Remote · Any timezone' },
+              ].map(({ who, what }) => (
+                <div key={who} className="glass glass-hover rounded-xl p-4 flex flex-col gap-1.5">
+                  <div className="w-6 h-px" style={{ background: 'linear-gradient(to right, #00D4FF, #FF2D78)' }} />
+                  <p className="text-sm font-semibold text-white/80">{who}</p>
+                  <p className="text-xs" style={{ color: 'rgba(232,232,240,0.4)' }}>{what}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

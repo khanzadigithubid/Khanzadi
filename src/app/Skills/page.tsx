@@ -1,416 +1,191 @@
 "use client";
+
 import { useState } from 'react';
-import { FaHtml5, FaSearch, FaShareAlt, FaChevronDown, FaRobot, FaPlug, FaPalette } from 'react-icons/fa';
-import { SiTailwindcss, SiTypescript, SiNextdotjs, SiFigma, SiRedux, SiFramer, SiExpress, SiFastapi, SiPostgresql, SiMongodb, SiZapier, SiPrisma, SiMeta, SiJavascript, SiCss, SiPython, SiVuedotjs, SiLangchain, SiN8N, SiOpenrouter, SiGit, SiGithub, SiReact, SiNodedotjs, SiShopify } from 'react-icons/si';
-import Breadcrumbs from '../components/Breadcrumbs';
-import { useLanguage } from '../../context/LanguageContext';
 
-interface SkillCardProps {
-  title: string;
-  skillKey: string;
-  colorClass: string;
-  svgIcon: React.ReactNode;
-  dataAos?: string;
-  dataAosDelay?: string;
-  level?: string;
-}
+const categories = [
+  {
+    id: 'ai',
+    label: 'AI & Automation',
+    accent: '#00D4FF',
+    skills: [
+      { name: 'Python',             level: 'Advanced',     pct: 85 },
+      { name: 'LangChain',          level: 'Advanced',     pct: 82 },
+      { name: 'OpenAI API',         level: 'Advanced',     pct: 88 },
+      { name: 'RAG Pipelines',      level: 'Advanced',     pct: 80 },
+      { name: 'AI Agents',          level: 'Advanced',     pct: 80 },
+      { name: 'n8n',                level: 'Advanced',     pct: 83 },
+      { name: 'OpenRouter',         level: 'Advanced',     pct: 78 },
+      { name: 'AI Chatbots',        level: 'Advanced',     pct: 85 },
+      { name: 'Prompt Engineering', level: 'Intermediate', pct: 75 },
+    ],
+  },
+  {
+    id: 'frontend',
+    label: 'Frontend',
+    accent: '#FF2D78',
+    skills: [
+      { name: 'Next.js',         level: 'Advanced', pct: 88 },
+      { name: 'React.js',        level: 'Advanced', pct: 85 },
+      { name: 'TypeScript',      level: 'Advanced', pct: 83 },
+      { name: 'Tailwind CSS',    level: 'Expert',   pct: 93 },
+      { name: 'JavaScript',      level: 'Advanced', pct: 85 },
+      { name: 'HTML5 / CSS3',    level: 'Expert',   pct: 95 },
+      { name: 'Framer Motion',   level: 'Intermediate', pct: 70 },
+      { name: 'Redux',           level: 'Intermediate', pct: 68 },
+    ],
+  },
+  {
+    id: 'backend',
+    label: 'Backend & DB',
+    accent: '#7B4FFF',
+    skills: [
+      { name: 'Node.js',     level: 'Advanced',     pct: 82 },
+      { name: 'FastAPI',     level: 'Intermediate', pct: 72 },
+      { name: 'Express.js',  level: 'Intermediate', pct: 70 },
+      { name: 'PostgreSQL',  level: 'Intermediate', pct: 68 },
+      { name: 'MongoDB',     level: 'Intermediate', pct: 68 },
+      { name: 'Prisma',      level: 'Intermediate', pct: 65 },
+      { name: 'REST APIs',   level: 'Advanced',     pct: 85 },
+    ],
+  },
+  {
+    id: 'ecom',
+    label: 'E-Commerce',
+    accent: '#00ff88',
+    skills: [
+      { name: 'Shopify',         level: 'Expert',   pct: 90 },
+      { name: 'Shopify API',     level: 'Advanced', pct: 85 },
+      { name: 'Shopify Themes',  level: 'Advanced', pct: 82 },
+      { name: 'Make.com',        level: 'Intermediate', pct: 72 },
+      { name: 'Zapier',          level: 'Advanced', pct: 75 },
+    ],
+  },
+  {
+    id: 'tools',
+    label: 'Tools & Design',
+    accent: '#FFB800',
+    skills: [
+      { name: 'Git / GitHub',   level: 'Advanced',     pct: 85 },
+      { name: 'Figma',          level: 'Intermediate', pct: 68 },
+      { name: 'Canva',          level: 'Expert',       pct: 90 },
+      { name: 'Meta Ads',       level: 'Advanced',     pct: 75 },
+      { name: 'Google Ads',     level: 'Intermediate', pct: 68 },
+      { name: 'SEO',            level: 'Intermediate', pct: 70 },
+    ],
+  },
+];
 
-function SkillCard({
-  title,
-  colorClass,
-  svgIcon,
-  dataAos,
-  dataAosDelay,
-  level,
-}: SkillCardProps) {
-  const getLevelStyle = (level: string) => {
-    switch (level?.toLowerCase()) {
-      case 'expert':       return 'text-emerald-400 bg-emerald-500/8 border-emerald-500/20';
-      case 'advanced':     return 'text-blue-400 bg-blue-500/8 border-blue-500/20';
-      case 'intermediate': return 'text-amber-400 bg-amber-500/8 border-amber-500/20';
-      default:             return 'text-white/30 bg-white/5 border-white/10';
-    }
-  };
-
-  return (
-    <div
-      className="group flex flex-col items-center p-4 rounded-lg border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/10 transition-all duration-200 cursor-default"
-      data-aos={dataAos}
-      data-aos-delay={dataAosDelay}
-    >
-      <div aria-hidden="true" className={`w-8 h-8 rounded-lg ${colorClass} flex items-center justify-center mb-2.5 transition-transform duration-200 group-hover:scale-110 opacity-90`}>
-        <div className="w-4 h-4 text-white">{svgIcon}</div>
-      </div>
-      <h3 className="text-xs font-medium text-white/60 group-hover:text-white/80 text-center leading-tight mb-1.5 transition-colors duration-200">{title}</h3>
-      {level && (
-        <span className={`px-1.5 py-0.5 rounded text-[9px] font-semibold border ${getLevelStyle(level)}`}>
-          {level}
-        </span>
-      )}
-    </div>
-  );
-}
-
-const skillsData = {
-  Frontend: [
-    {
-      key: "html",
-      title: "HTML5",
-      colorClass: "bg-orange-500",
-      svgIcon: <FaHtml5 size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "css",
-      title: "CSS3",
-      colorClass: "bg-blue-500",
-      svgIcon: <SiCss size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "tailwind",
-      title: "Tailwind CSS",
-      colorClass: "bg-cyan-500",
-      svgIcon: <SiTailwindcss size={28} className="text-white keep-white" />,
-      level: "Expert"
-    },
-    {
-      key: "javascript",
-      title: "JavaScript",
-      colorClass: "bg-yellow-500",
-      svgIcon: <SiJavascript size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "react",
-      title: "React.js",
-      colorClass: "bg-cyan-600",
-      svgIcon: <SiReact size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "vuejs",
-      title: "Vue.js",
-      colorClass: "bg-green-500",
-      svgIcon: <SiVuedotjs size={28} className="text-white keep-white" />,
-      level: "Intermediate"
-    },
-    {
-      key: "redux",
-      title: "Redux",
-      colorClass: "bg-purple-600",
-      svgIcon: <SiRedux size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "framerMotion",
-      title: "Framer Motion",
-      colorClass: "bg-pink-500",
-      svgIcon: <SiFramer size={28} className="text-white keep-white" />,
-      level: "Intermediate"
-    }
-  ],
-  Backend: [
-    {
-      key: "typescript",
-      title: "TypeScript",
-      colorClass: "bg-blue-600",
-      svgIcon: <SiTypescript size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "nextjs",
-      title: "Next.js",
-      colorClass: "bg-slate-800",
-      svgIcon: <SiNextdotjs size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "nodejs",
-      title: "Node.js",
-      colorClass: "bg-green-600",
-      svgIcon: <SiNodedotjs size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "python",
-      title: "Python",
-      colorClass: "bg-blue-700",
-      svgIcon: <SiPython size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "express",
-      title: "Express.js",
-      colorClass: "bg-slate-600",
-      svgIcon: <SiExpress size={28} className="text-white keep-white" />,
-      level: "Intermediate"
-    },
-    {
-      key: "fastapi",
-      title: "FastAPI",
-      colorClass: "bg-teal-600",
-      svgIcon: <SiFastapi size={28} className="text-white keep-white" />,
-      level: "Intermediate"
-    },
-    {
-      key: "restApi",
-      title: "REST API",
-      colorClass: "bg-indigo-500",
-      svgIcon: <FaPlug size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "postgresql",
-      title: "PostgreSQL",
-      colorClass: "bg-cyan-700",
-      svgIcon: <SiPostgresql size={28} className="text-white keep-white" />,
-      level: "Intermediate"
-    },
-    {
-      key: "prisma",
-      title: "Prisma",
-      colorClass: "bg-teal-700",
-      svgIcon: <SiPrisma size={28} className="text-white keep-white" />,
-      level: "Intermediate"
-    },
-    {
-      key: "mongodb",
-      title: "MongoDB",
-      colorClass: "bg-green-700",
-      svgIcon: <SiMongodb size={28} className="text-white keep-white" />,
-      level: "Intermediate"
-    }
-  ],
-  Design: [
-    {
-      key: "canva",
-      title: "Canva",
-      colorClass: "bg-cyan-500",
-      svgIcon: <FaPalette size={28} className="text-white keep-white" />,
-      level: "Expert"
-    },
-    {
-      key: "figma",
-      title: "Figma",
-      colorClass: "bg-purple-500",
-      svgIcon: <SiFigma size={28} className="text-white keep-white" />,
-      level: "Intermediate"
-    }
-  ],
-  Tools: [
-    {
-      key: "aiTools",
-      title: "AI Tools",
-      colorClass: "bg-indigo-600",
-      svgIcon: <FaRobot size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "shopify",
-      title: "Shopify",
-      colorClass: "bg-green-500",
-      svgIcon: <SiShopify size={28} className="text-white keep-white" />,
-      level: "Expert"
-    }
-  ],
-  "AI & Automation": [
-    {
-      key: "openai",
-      title: "OpenAI / LLMs",
-      colorClass: "bg-emerald-600",
-      svgIcon: <FaRobot size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "openrouter",
-      title: "OpenRouter",
-      colorClass: "bg-purple-500",
-      svgIcon: <SiOpenrouter size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "aiAgents",
-      title: "AI Agents",
-      colorClass: "bg-violet-600",
-      svgIcon: <FaRobot size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "chatbots",
-      title: "AI Chatbots",
-      colorClass: "bg-cyan-500",
-      svgIcon: <FaRobot size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "langchain",
-      title: "LangChain / RAG",
-      colorClass: "bg-sky-600",
-      svgIcon: <SiLangchain size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "n8n",
-      title: "n8n",
-      colorClass: "bg-orange-500",
-      svgIcon: <SiN8N size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "zapier",
-      title: "Zapier",
-      colorClass: "bg-orange-600",
-      svgIcon: <SiZapier size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    }
-  ],
-  "Version Control": [
-    {
-      key: "git",
-      title: "Git",
-      colorClass: "bg-orange-600",
-      svgIcon: <SiGit size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "github",
-      title: "GitHub",
-      colorClass: "bg-slate-700",
-      svgIcon: <SiGithub size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    }
-  ],
-  Marketing: [
-    {
-      key: "seo",
-      title: "SEO",
-      colorClass: "bg-teal-600",
-      svgIcon: <FaSearch size={28} className="text-white keep-white" />,
-      level: "Intermediate"
-    },
-    {
-      key: "socialMedia",
-      title: "Social Media",
-      colorClass: "bg-pink-500",
-      svgIcon: <FaShareAlt size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    },
-    {
-      key: "metaAds",
-      title: "Meta & Google Ads",
-      colorClass: "bg-indigo-600",
-      svgIcon: <SiMeta size={28} className="text-white keep-white" />,
-      level: "Advanced"
-    }
-  ]
+const levelLabel: Record<string, string> = {
+  Expert:       '★★★',
+  Advanced:     '★★☆',
+  Intermediate: '★☆☆',
 };
 
 export default function Skills() {
-  const { t } = useLanguage();
-  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({
-    Frontend: true,
-    Backend: true,
-    Design: false,
-    Tools: false,
-    "Version Control": false,
-    Marketing: false,
-    "AI & Automation": false
-  });
-
-  const toggleCategory = (category: string) => {
-    setExpandedCategories(prev => ({
-      ...prev,
-      [category]: !prev[category]
-    }));
-  };
-
-  const toggleAllCategories = () => {
-    const allExpanded = Object.values(expandedCategories).every(v => v);
-    const newState = Object.keys(expandedCategories).reduce((acc, key) => {
-      acc[key] = !allExpanded;
-      return acc;
-    }, {} as Record<string, boolean>);
-    setExpandedCategories(newState);
-  };
-
-  const allExpanded = Object.values(expandedCategories).every(v => v);
-
-  const getCategoryTranslation = (category: string) => {
-    const categoryMap: { [key: string]: string } = {
-      "Frontend": t('skills.categories.frontend'),
-      "Backend": t('skills.categories.backend'),
-      "Design": t('skills.categories.design'),
-      "Tools": t('skills.categories.tools'),
-      "Version Control": t('skills.categories.versionControl'),
-      "Marketing": t('skills.categories.marketing'),
-      "AI & Automation": t('skills.categories.aiAutomation')
-    };
-    return categoryMap[category] || category;
-  };
+  const [active, setActive] = useState('ai');
+  const cat = categories.find(c => c.id === active) ?? categories[0];
 
   return (
-    <>
-      <Breadcrumbs />
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+    <div style={{ background: '#0A0A0F', minHeight: '100vh' }} className="noise">
+      <div className="max-w-6xl mx-auto px-6 lg:px-10 pt-28 pb-24">
 
         {/* Header */}
-        <div className="mb-12" data-aos="fade-up" data-aos-duration="500">
-          <p className="text-xs font-mono text-violet-400 mb-3 tracking-widest uppercase">{t('skills.technical')}</p>
-          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-white mb-3">{t('skills.title')}</h1>
-          <p className="text-white/45 max-w-xl leading-relaxed text-sm sm:text-base">{t('skills.subtitle')}</p>
+        <div className="mb-14">
+          <p className="section-label mb-4">Tech Stack</p>
+          <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-4">
+            What I build with<span className="gradient-text">.</span>
+          </h1>
+          <p className="text-sm max-w-xl leading-relaxed" style={{ color: 'rgba(232,232,240,0.45)' }}>
+            Tools and technologies I use in production — from AI pipelines to Shopify storefronts.
+          </p>
         </div>
 
-        {/* Toggle All */}
-        <div className="mb-8">
-          <button
-            onClick={toggleAllCategories}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.05] hover:border-white/15 text-white/50 hover:text-white/80 text-xs font-medium transition-all duration-200"
-          >
-            {allExpanded ? t('skills.collapseAll') : t('skills.expandAll')}
-            <FaChevronDown className={`w-3 h-3 transition-transform duration-200 ${allExpanded ? 'rotate-180' : ''}`} />
-          </button>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8">
 
-        {/* Categories */}
-        <div className="space-y-2">
-          {Object.entries(skillsData).map(([category, skills]) => (
-            <div key={category} className="rounded-xl border border-white/[0.07] overflow-hidden hover:border-white/10 transition-all duration-200">
+          {/* Sidebar tabs */}
+          <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0">
+            {categories.map(c => (
               <button
-                onClick={() => toggleCategory(category)}
-                aria-expanded={expandedCategories[category]}
-                className="w-full px-5 py-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors duration-200 group"
+                key={c.id}
+                onClick={() => setActive(c.id)}
+                className="flex-shrink-0 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 text-left"
+                style={
+                  active === c.id
+                    ? {
+                        background: `${c.accent}12`,
+                        border: `1px solid ${c.accent}30`,
+                        color: c.accent,
+                      }
+                    : {
+                        background: 'rgba(255,255,255,0.03)',
+                        border: '1px solid rgba(255,255,255,0.06)',
+                        color: 'rgba(232,232,240,0.45)',
+                      }
+                }
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <h2 className="text-sm font-semibold text-white/70 group-hover:text-white/90 transition-colors duration-200">
-                    {getCategoryTranslation(category)}
-                  </h2>
-                  <span className="px-2 py-0.5 bg-white/[0.05] text-white/30 rounded text-xs">
-                    {skills.length}
-                  </span>
-                </div>
-                <FaChevronDown className={`w-3 h-3 text-white/25 group-hover:text-white/50 transition-all duration-200 flex-shrink-0 ${expandedCategories[category] ? 'rotate-180' : ''}`} />
+                <span
+                  className="w-2 h-2 rounded-full flex-shrink-0"
+                  style={{ background: active === c.id ? c.accent : 'rgba(255,255,255,0.15)' }}
+                />
+                {c.label}
               </button>
-              <div className={`transition-all duration-400 ease-in-out ${expandedCategories[category] ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
-                <div className="px-4 pb-4 pt-1 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 border-t border-white/[0.05]">
-                  {skills.map((skill, index) => (
-                    <SkillCard
-                      key={skill.title}
-                      title={skill.title}
-                      skillKey={skill.key}
-                      colorClass={skill.colorClass}
-                      svgIcon={skill.svgIcon}
-                      level={skill.level}
-                      dataAos="fade-up"
-                      dataAosDelay={`${(index % 5) * 40}`}
+            ))}
+          </div>
+
+          {/* Skills panel */}
+          <div
+            className="rounded-2xl p-6 md:p-8"
+            style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}
+          >
+            <h2 className="text-lg font-black mb-6" style={{ color: cat.accent }}>
+              {cat.label}
+            </h2>
+            <div className="space-y-4">
+              {cat.skills.map(skill => (
+                <div key={skill.name}>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-sm font-medium text-white/80">{skill.name}</span>
+                    <span className="text-[10px] font-mono" style={{ color: cat.accent }}>
+                      {levelLabel[skill.level]} {skill.level}
+                    </span>
+                  </div>
+                  {/* Progress bar */}
+                  <div className="h-1.5 rounded-full overflow-hidden"
+                    style={{ background: 'rgba(255,255,255,0.06)' }}>
+                    <div
+                      className="h-full rounded-full"
+                      style={{
+                        width: `${skill.pct}%`,
+                        background: `linear-gradient(to right, ${cat.accent}, ${cat.accent}99)`,
+                        boxShadow: `0 0 8px ${cat.accent}44`,
+                      }}
                     />
-                  ))}
+                  </div>
                 </div>
+              ))}
+            </div>
+
+            {/* All as tags too */}
+            <div className="mt-8 pt-6 border-t" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
+              <p className="text-xs uppercase tracking-widest mb-3" style={{ color: 'rgba(232,232,240,0.25)' }}>
+                Quick view
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {cat.skills.map(s => (
+                  <span key={s.name} className="tag"
+                    style={
+                      s.level === 'Expert'
+                        ? { borderColor: `${cat.accent}40`, color: cat.accent, background: `${cat.accent}10` }
+                        : {}
+                    }>
+                    {s.name}
+                  </span>
+                ))}
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
