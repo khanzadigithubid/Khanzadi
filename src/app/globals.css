@@ -214,7 +214,13 @@
     font-family: ui-monospace, 'Cascadia Code', monospace;
   }
 
-  p,h1,h2,h3,h4,h5,h6,span,div,li { word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;max-width:100%; }
+  /* Mobile tap feedback */
+  .active\:scale-\[0\.98\]:active { transform: scale(0.98); }
+
+  /* Input focus ring via CSS — works on mobile */
+  input:focus, textarea:focus {
+    outline: none;
+  }
 }
 
 @layer components {

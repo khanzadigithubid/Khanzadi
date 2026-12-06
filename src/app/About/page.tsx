@@ -150,7 +150,7 @@ export default function About() {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8 items-start">
 
             {/* Text */}
-            <div>
+            <div className="order-2 lg:order-1">
               <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-3">
                 Khanzadi Wazir Ali<span className="gradient-text">.</span>
               </h1>
@@ -199,7 +199,7 @@ export default function About() {
             </div>
 
             {/* Photo */}
-            <div className="relative">
+            <div className="relative order-1 lg:order-2">
               <div className="absolute inset-0 rounded-2xl blur-3xl opacity-15"
                 style={{ background: 'linear-gradient(135deg,#00D4FF,#FF2D78)' }} />
               <div className="relative rounded-2xl overflow-hidden aspect-[3/4]"

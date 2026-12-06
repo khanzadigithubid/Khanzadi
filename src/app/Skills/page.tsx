@@ -102,13 +102,13 @@ export default function Skills() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8">
 
-          {/* Sidebar tabs */}
-          <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0">
+          {/* Sidebar tabs — horizontal scroll on mobile, vertical on desktop */}
+          <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0">
             {categories.map(c => (
               <button
                 key={c.id}
                 onClick={() => setActive(c.id)}
-                className="flex-shrink-0 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 text-left"
+                className="flex-shrink-0 flex items-center gap-3 px-4 py-2.5 lg:py-3 rounded-xl text-sm font-semibold transition-all duration-200 text-left whitespace-nowrap"
                 style={
                   active === c.id
                     ? {

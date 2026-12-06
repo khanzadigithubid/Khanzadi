@@ -123,27 +123,27 @@ export default function Home() {
             </div>
 
             {/* Right — photo */}
-            <div className="relative flex justify-center lg:justify-end fade-up delay-200">
+            <div className="relative flex justify-center lg:justify-end fade-up delay-200 mt-8 lg:mt-0">
               <div className="absolute inset-0 rounded-2xl opacity-20 blur-3xl"
                 style={{ background: 'linear-gradient(135deg,#00D4FF,#FF2D78)' }} />
 
-              {/* Floating chips */}
-              <div className="float-1 absolute -top-4 -left-4 z-20">
+              {/* Floating chips — hidden on small mobile, visible sm+ */}
+              <div className="float-1 absolute -top-4 left-0 sm:-left-4 z-20 hidden sm:block">
                 <span className="glass inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full text-[#00D4FF] border border-[#00D4FF22]">
                   <SiLangchain className="w-3 h-3" /> LangChain
                 </span>
               </div>
-              <div className="float-2 absolute top-1/4 -right-6 z-20">
+              <div className="float-2 absolute top-1/4 -right-2 sm:-right-6 z-20 hidden sm:block">
                 <span className="glass inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full text-[#FF2D78] border border-[#FF2D7822]">
                   <SiShopify className="w-3 h-3" /> Shopify
                 </span>
               </div>
-              <div className="float-3 absolute bottom-1/4 -left-6 z-20">
+              <div className="float-3 absolute bottom-1/4 left-0 sm:-left-6 z-20 hidden sm:block">
                 <span className="glass inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full text-[#7B4FFF] border border-[#7B4FFF22]">
                   <SiN8N className="w-3 h-3" /> n8n
                 </span>
               </div>
-              <div className="float-1 absolute -bottom-4 right-8 z-20">
+              <div className="float-1 absolute -bottom-4 right-4 sm:right-8 z-20 hidden sm:block">
                 <span className="glass inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full text-[#00ff88] border border-[#00ff8822]">
                   <SiFastapi className="w-3 h-3" /> FastAPI
                 </span>
