@@ -228,16 +228,18 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Right — service highlights */}
             <div className="grid grid-cols-2 gap-3">
               {[
-                { value: '2+',   label: 'Years in AI & Dev',      accent: '#00D4FF' },
-                { value: '10+',  label: 'Projects shipped',        accent: '#FF2D78' },
-                { value: '6+',   label: 'Companies worked with',   accent: '#00ff88' },
-                { value: '80%+', label: 'Manual ops automated',    accent: '#7B4FFF' },
+                { label: 'AI Agents & RAG',   sub: 'LangChain · OpenAI',    accent: '#00D4FF', Icon: SiLangchain  },
+                { label: 'Shopify Dev',        sub: '3–4 stores delivered',  accent: '#00ff88', Icon: SiShopify    },
+                { label: 'n8n Automation',     sub: 'End-to-end workflows',  accent: '#7B4FFF', Icon: SiN8N        },
+                { label: 'Full Stack Apps',    sub: 'Next.js · FastAPI',     accent: '#FF2D78', Icon: SiNextdotjs  },
               ].map(c => (
-                <div key={c.label} className="glass glass-hover rounded-2xl p-6 flex flex-col gap-2">
-                  <span className="text-3xl font-black" style={{ color: c.accent }}>{c.value}</span>
-                  <span className="text-xs leading-snug" style={{ color: 'rgba(232,232,240,0.45)' }}>{c.label}</span>
+                <div key={c.label} className="glass glass-hover rounded-2xl p-5 flex flex-col gap-2">
+                  <c.Icon className="w-5 h-5" style={{ color: c.accent }} />
+                  <span className="text-sm font-bold text-white leading-tight">{c.label}</span>
+                  <span className="text-xs" style={{ color: 'rgba(232,232,240,0.4)' }}>{c.sub}</span>
                 </div>
               ))}
             </div>

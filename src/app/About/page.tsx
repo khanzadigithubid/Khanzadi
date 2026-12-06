@@ -187,8 +187,8 @@ export default function About() {
               <div className="grid grid-cols-3 gap-3">
                 {[
                   { v: '2+',  l: 'Years exp.' },
-                  { v: '10+', l: 'Projects' },
-                  { v: '98%', l: 'Satisfaction' },
+                  { v: '10+', l: 'Projects'   },
+                  { v: '6+',  l: 'Companies'  },
                 ].map(s => (
                   <div key={s.l} className="glass rounded-xl p-4 text-center">
                     <div className="text-2xl font-black gradient-text-cyan mb-1">{s.v}</div>
