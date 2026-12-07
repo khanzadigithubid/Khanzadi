@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FaGithub, FaLinkedin, FaArrowRight, FaRobot } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaArrowRight, FaRobot, FaDownload } from 'react-icons/fa';
 import {
   SiLangchain, SiShopify, SiN8N, SiFastapi,
   SiNextdotjs, SiReact, SiTypescript, SiPython,
@@ -96,7 +96,20 @@ export default function Home() {
                 <Link href="/Contact" className="btn-outline">
                   Get in touch
                 </Link>
-                <div className="flex gap-2 ml-1">
+                {/* Resume Download */}
+                <a
+                  href="/Khanzadi_Wazir_Ali_Resume.pdf"
+                  download="Khanzadi_Wazir_Ali_Resume.pdf"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 hover:scale-105"
+                  style={{
+                    background: 'rgba(255,255,255,0.06)',
+                    border: '1px solid rgba(255,255,255,0.12)',
+                    color: 'rgba(232,232,240,0.8)',
+                  }}
+                >
+                  <FaDownload className="w-3 h-3" /> Resume
+                </a>
+                <div className="flex gap-2">
                   <a href="https://github.com/khanzadigithubid/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
                     className="w-9 h-9 flex items-center justify-center rounded-lg glass glass-hover text-white/40 hover:text-white transition-colors">
                     <FaGithub className="w-4 h-4" />

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { toast } from 'react-toastify';
-import { FaSpinner, FaCheckCircle, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub, FaTwitter } from 'react-icons/fa';
+import { FaSpinner, FaCheckCircle, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub, FaTwitter, FaWhatsapp } from 'react-icons/fa';
 
 /* shared input class — CSS focus ring, works on mobile */
 const inputCls =
@@ -157,6 +157,25 @@ export default function Contact() {
                 </a>
               </div>
             </div>
+
+            {/* WhatsApp */}
+            <a
+              href="https://wa.me/923708625821?text=Hi%20Khanzadi!%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass rounded-2xl p-4 sm:p-5 flex items-center gap-4 transition-all duration-200 hover:scale-[1.02]"
+              style={{ border: '1px solid rgba(37,211,102,0.2)' }}
+            >
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+                style={{ background: 'rgba(37,211,102,0.1)', border: '1px solid rgba(37,211,102,0.2)' }}>
+                <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
+              </div>
+              <div>
+                <p className="text-xs font-medium mb-0.5" style={{ color: 'rgba(232,232,240,0.4)' }}>WhatsApp</p>
+                <p className="text-sm font-semibold text-white">Chat directly</p>
+                <p className="text-xs mt-0.5" style={{ color: 'rgba(232,232,240,0.35)' }}>Quick response guaranteed</p>
+              </div>
+            </a>
 
             {/* Location */}
             <div className="glass rounded-2xl p-4 sm:p-5 flex items-center gap-4">

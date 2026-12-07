@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {
-  FaBriefcase, FaGraduationCap, FaMapMarkerAlt, FaCalendarAlt,
-} from 'react-icons/fa';
+import { FaDownload, FaBriefcase, FaGraduationCap, FaMapMarkerAlt, FaCalendarAlt } from 'react-icons/fa';
 import { SiShopify } from 'react-icons/si';
 
 /* ── Experience data from CV ── */
@@ -184,7 +182,7 @@ export default function About() {
               </div>
 
               {/* Quick stats */}
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-3 mb-6">
                 {[
                   { v: '2+',  l: 'Years exp.' },
                   { v: '10+', l: 'Projects'   },
@@ -196,6 +194,21 @@ export default function About() {
                   </div>
                 ))}
               </div>
+
+              {/* Resume download */}
+              <a
+                href="/Khanzadi_Wazir_Ali_Resume.pdf"
+                download="Khanzadi_Wazir_Ali_Resume.pdf"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 hover:scale-105"
+                style={{
+                  background: 'linear-gradient(135deg,#00D4FF,#0099CC)',
+                  color: '#0A0A0F',
+                  boxShadow: '0 0 20px rgba(0,212,255,0.25)',
+                }}
+              >
+                <FaDownload className="w-3.5 h-3.5" />
+                Download Resume
+              </a>
             </div>
 
             {/* Photo */}
