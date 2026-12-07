@@ -162,7 +162,7 @@ const projects = [
     cat: 'AI',
     accent: '#FFB800',
     github: 'https://github.com/khanzadigithubid/DecodeLabs-Image-Text-Recognition-OCR',
-    demo: '',
+    demo: 'https://decodelabs-image-text-recognition-ocr.streamlit.app/',
     highlights: [
       'Full OpenCV preprocessing pipeline',
       'Smart auto-invert for dark/light backgrounds',
@@ -177,7 +177,7 @@ const projects = [
     cat: 'AI',
     accent: '#7B4FFF',
     github: 'https://github.com/khanzadigithubid/DecodeLabs-AI-Recommendation-Logic',
-    demo: '',
+    demo: 'https://decodelabs-ai-recommendation-logic.streamlit.app/',
     highlights: [
       'Genre Score + Tag keyword matching (0–100 pts)',
       'Colour-coded result badges (Green / Yellow / Red)',
